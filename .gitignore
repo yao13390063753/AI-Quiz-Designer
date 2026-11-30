@@ -1,0 +1,13 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private participant records and local working files
+private-data/
+raw-responses/
+work/
+.DS_Store
+Thumbs.db
