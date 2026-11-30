@@ -1,0 +1,29 @@
+{
+  "stage":"03-item-audit",
+  "version":1,
+  "targetQuizId":"pipeline-v1",
+  "reviewer":"当前 Codex 会话的题项审阅角色；不是独立评审者",
+  "evidence":["审计对象是已落盘的 02-items.json 初稿。", "逐项核对题干、选项、主维度与权重；以下是文本可复核问题或待验证风险。"],
+  "findings":[
+    {"id":"F01","itemId":"q3","severity":"moderate","criterion":"novelty-anchor","quotedSpan":"任一条都可游两次","counterexample":"两次选择新开水道时，第二次已不再是首次体验；与老、新各一次相比，不能简单说它包含两次尚未经历体验。","suggestedChange":"提供两条已游过水道和两条未游过水道，每条只游一次，再在固定两张券中分配。","uncertainty":"对某条新水道连续游两次是否仍代表更强探索偏好，需要实际受访者解释；当前权重的文字依据不充分。"},
+    {"id":"F02","itemId":"q4","severity":"moderate","criterion":"option-coverage","quotedSpan":"第一次提前锁定，第二次到站再选","counterexample":"想第一次临场选、第二次提前定的人没有对应混合选项，虽然其提前决定次数也为一次。","suggestedChange":"把混合项写为一次提前、一次现场，哪次由答题者决定。","uncertainty":"是否造成真人卡题尚未测量；遗漏的安排可由题面直接构造。"},
+    {"id":"F03","itemId":"q5","severity":"moderate","criterion":"response-coverage","quotedSpan":"你希望其中有多少张","counterexample":"希望 4 张或 6 张陌生风景的人无法精确选择，题面没有要求选最接近一档。","suggestedChange":"用不重叠且覆盖 0–10 的数量区间替代精确点值，保留五档程度题。","uncertainty":"区间宽度和档位权重仍是设计约定。"},
+    {"id":"F04","itemId":"q10","severity":"moderate","criterion":"single-target","quotedSpan":"每段开始时再选活动和时长","counterexample":"即兴卡是否允许重复某项、跳过某项并不明确；两卡可能不仅改变决定时点，还改变活动内容和总量。","suggestedChange":"明确两卡都必须完成相同三项活动，时长总计二十分钟，现场只选剩余项目顺序和分配。","uncertainty":"虚构主持器自动调平时间的设定是否容易理解，需要真人验证。"},
+    {"id":"F05","itemId":"q7","severity":"uncertain","criterion":"scoring-interpretation","quotedSpan":"熟悉的主持人，讲一段从没听过的内容","counterexample":"有人看重声音熟悉感，有人看重内容新鲜感；同一选择可能具有不同理由。","suggestedChange":"暂保留 +1 的设计约定，记录这一交叉线索；后续访谈询问选择所依据的具体部分。","uncertainty":"不能由文本审计证明应改为 0 或其他权重。"},
+    {"id":"F06","itemId":"q6","severity":"uncertain","criterion":"scale-anchor","quotedSpan":"定好前两三站，剩下现场选","counterexample":"五站中预定二站和三站在题面合成一档；+1 的正向权重未必符合答题者对中间程度的理解。","suggestedChange":"保留原锚点并标记为校准问题，不因模型偏好立即改权重。","uncertainty":"没有经验数据支持更精确的等距映射。"}
+  ],
+  "itemChecks":[
+    {"itemId":"q1","findingIds":[],"note":"熟悉、新旧混合、陌生路线有可解释的差别；旧回忆的情绪色彩仍须访谈。"},
+    {"itemId":"q2","findingIds":[],"note":"站点固定，三种安排均可执行；暂无明确文本缺陷。"},
+    {"itemId":"q3","findingIds":["F01"]},
+    {"itemId":"q4","findingIds":["F02"]},
+    {"itemId":"q5","findingIds":["F03"]},
+    {"itemId":"q6","findingIds":["F06"]},
+    {"itemId":"q7","findingIds":["F05"]},
+    {"itemId":"q8","findingIds":[],"note":"三项活动固定且均完成；决定时点可解释。"},
+    {"itemId":"q9","findingIds":[],"note":"同时开场且不可换场构成真实取舍；二选项经 brief 允许。"},
+    {"itemId":"q10","findingIds":["F04"]}
+  ],
+  "risks":["同一模型审阅自己的初稿，可能漏报或偏爱自己的解释。", "缺陷数量不能当作质量分数；不确定项不能算已确认缺陷。"],
+  "limitations":["无真人数据，无独立人工标签。", "本阶段没有修改初稿。"]
+}

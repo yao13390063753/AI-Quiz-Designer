@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="接管一家午夜旅行社，用两次小小夜游，体验不同的趣味测试设计。离线运行，反馈由你决定是否导出。">
+  <title>午夜奇遇旅行社 · AI Quiz Designer</title>
+  <style>:root{--night:#101b2b;--night-soft:#19283b;--cream:#f6f1e5;--paper:#fffcf5;--ink:#172737;--muted:#607079;--light-muted:#bbc3c6;--line:#d9ded5;--coral:#ff876e;--coral-dark:#a83927;--sage:#dce6d7;--radius:24px;--serif:Georgia,"Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.65;min-height:100vh;background-image:radial-gradient(ellipse at 12% 42%,#26374766,transparent 54%)}button,input,textarea{font:inherit}button,a,input,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.4}button{border:0}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c65a42;outline-offset:5px}::selection{background:var(--coral);color:var(--night)}[hidden]{display:none!important}.page-shell{max-width:1320px;margin:auto;padding:0 52px}.site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:112px;border-bottom:1px solid #ffffff20}.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-size:17px;font-weight:650;letter-spacing:.03em}.brand-symbol{font-size:43px;line-height:1;color:var(--coral);font-weight:400}.brand small{display:block;font-size:9px;letter-spacing:.16em;font-weight:400;color:var(--light-muted);margin-top:3px}.header-right{display:flex;align-items:center;gap:25px}.local-badge{font-size:12px;color:#d0d8d8;white-space:nowrap}.local-badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b8d6bd;margin-right:7px;vertical-align:middle}.quiet-button{padding:7px 0;background:none;color:inherit;text-decoration:underline;text-underline-offset:5px;font-size:12px}.site-footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 30px;color:#b6c0c7;font-size:11px;letter-spacing:.04em;border-top:1px solid #ffffff20}.site-footer span span{color:var(--coral);margin-left:6px}.storage-note{font-size:12px;color:#edc8ba;text-align:center;margin:0 0 20px}.storage-note:empty{display:none}.skip-link{position:fixed;top:-100px;left:16px;z-index:100;background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:8px}.skip-link:focus{top:12px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.loading-note{padding:80px 0}.layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(440px,1.15fr);gap:74px;min-height:690px;padding:56px 0 64px;align-items:start}.side-story{padding-top:15px;position:sticky;top:28px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:20px}.side-story h1,.intro-title{font-family:var(--serif);font-size:clamp(36px,3.8vw,52px);line-height:1.45;font-weight:400;letter-spacing:.04em;margin:0}.side-story h1 em,.intro-title em{font-style:normal;color:var(--coral)}.side-description{max-width:310px;color:var(--light-muted);font-size:13px;line-height:1.9;margin:21px 0}.small-rule{height:1px;width:38px;background:#cbd8d65c;margin:28px 0 18px}.side-detail{font-size:11px;color:#adb9c1;max-width:300px;line-height:1.9}.side-number{font-family:var(--serif);font-size:95px;color:#94a4b01c;line-height:1;margin:30px 0 0;letter-spacing:-.08em}.constellation{width:100%;max-width:380px;height:auto;display:block;margin:22px 0 -4px;color:#8ea6b4}.constellation text{font-family:var(--sans);letter-spacing:.13em}.panel{border-radius:var(--radius);background:var(--cream);color:var(--ink);padding:36px;box-shadow:0 20px 70px #00000015;min-width:0;position:relative}.panel h2{font-size:25px;line-height:1.65;letter-spacing:.015em;font-weight:650;margin:18px 0 24px}.panel h2:focus,.panel h1:focus,.section-heading:focus{outline:none}.panel .eyebrow{color:#8b6450;margin-bottom:12px}.intro-panel{padding:40px}.intro-panel h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:4px 0 17px}.muted{color:var(--muted)}.intro-lede{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:27px}.intro-list{list-style:none;padding:0;margin:0}.intro-list li{display:flex;gap:16px;padding:17px 0;border-top:1px solid var(--line)}.intro-list .step-number{font-size:11px;letter-spacing:.08em;font-family:Georgia,serif;line-height:26px;color:#9a5e4b}.intro-list strong{font-weight:600;font-size:14px}.intro-list p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.7}.privacy-note{font-size:11px;line-height:1.8;color:var(--muted);margin:18px 0 0}.primary-button,.secondary-button{min-height:49px;padding:13px 23px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:18px;font-weight:650;font-size:13px;transition:background .15s,transform .15s}.primary-button{background:var(--ink);color:var(--cream)}.primary-button:hover:not(:disabled){background:#2d4557;transform:translateY(-1px)}.secondary-button{border:1px solid #bcc7c5;color:var(--ink);background:transparent}.secondary-button:hover:not(:disabled){background:#e8e9df}.coral-button{background:var(--coral);color:var(--night)}.coral-button:hover:not(:disabled){background:#ff9a85}.full-width{width:100%}.intro-panel .primary-button{margin-top:25px}.button-arrow{font-size:21px;font-weight:400;line-height:1}.panel-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:600}.round-stamp{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #c9d0c6;border-radius:20px;font-size:10px;white-space:nowrap;letter-spacing:.02em}.progress-track{height:3px;background:#dce1d8;border-radius:3px;margin:19px 0 25px;overflow:hidden}.progress-fill{height:100%;background:var(--coral-dark);transition:width .2s}.question-label{font-family:Georgia,serif;color:#966c58;font-size:12px;letter-spacing:.08em}.question-heading{font-size:21px!important;line-height:1.8!important;margin:10px 0 23px!important;font-weight:600!important}.question-hint{font-size:11px;color:var(--muted);margin:-11px 0 19px}.answer-list{padding:0;margin:0;border:0;display:flex;flex-direction:column;gap:10px;min-width:0}.answer-option{display:flex;gap:13px;position:relative;align-items:center;min-height:64px;border:1px solid #cfd7ce;background:#ffffff50;border-radius:12px;padding:14px 15px;cursor:pointer;transition:border .15s,background .15s}.answer-option:hover{background:#fffaf1;border-color:#889a95}.answer-option.is-selected{background:#e1e8dc;border-color:#637d6d}.answer-option input{position:absolute;opacity:0;width:1px;height:1px}.answer-letter{width:27px;height:27px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;border:1px solid #cad3c9;color:#66776e;font-family:Georgia,serif;background:#ffffff50}.answer-option.is-selected .answer-letter{background:#52715f;border-color:#52715f;color:#fff}.answer-option input:focus-visible~.answer-text{outline:3px solid #a65b40;outline-offset:7px;border-radius:2px}.answer-text{font-size:13px;line-height:1.8;min-width:0}.answer-check{color:#52715f;margin-left:auto;font-size:14px}.question-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:15px}.question-nav .secondary-button{min-width:80px}.skip-area{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.text-button{background:transparent;color:#5f6c70;padding:5px 8px;text-decoration:underline;text-underline-offset:5px;font-size:12px}.text-button:hover{color:var(--coral-dark)}.question-state{font-size:11px;margin:10px 0 0;color:#6f766b;min-height:18px}.step-dots{display:flex;gap:7px;margin-top:26px;align-items:center}.step-dot{height:5px;width:15px;border-radius:3px;background:#ffffff24}.step-dot.done{background:#acbda4}.step-dot.skipped{background:#d6b69e}.step-dot.current{background:var(--coral);width:27px}.side-meta{font-size:11px;color:#adbac3;margin-top:12px}.result-icon{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;background:#e4e7d8;color:#65785b;margin:22px auto 12px;border:1px solid #cbd4c2}.result-intro{text-align:center;font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:25px}.result-title{text-align:center;font-size:32px!important;font-family:var(--serif);font-weight:400!important;margin:8px 0 17px!important}.result-description{font-size:13px;color:#52626b;line-height:1.95;text-align:center;margin:0 0 27px}.dimension-list{padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.dimension+.dimension{margin-top:21px}.dimension-title{font-size:11px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}.dimension-title span{color:var(--muted);font-weight:400}.dimension-track{height:7px;border-radius:10px;background:linear-gradient(90deg,#b9cbb9,#e1dfd1,#e2b899);position:relative;margin:10px 4px}.dimension-track:before{content:"";position:absolute;left:50%;height:11px;width:1px;top:-2px;background:#879789}.dimension-marker{position:absolute;width:12px;height:12px;background:var(--ink);border:2px solid var(--paper);border-radius:50%;top:-3px;transform:translateX(-50%);box-shadow:0 0 0 1px var(--ink)}.dimension-labels{display:flex;justify-content:space-between;font-size:10px;color:#66736f}.result-note{font-size:11px;line-height:1.8;color:var(--muted);margin:18px 0 23px}.result-actions{display:flex;flex-direction:column;gap:9px}.feedback-callout{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 20px}.recap-box{background:#e8e9df;border-radius:12px;padding:17px;margin:16px 0 20px}.recap-box h3{font-size:14px;line-height:1.8;margin:0 0 12px;font-weight:600}.recap-options{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:11px;line-height:1.7}.recap-options li{display:flex;gap:10px;color:#66726b}.recap-options li.chosen{color:var(--ink);font-weight:600}.recap-options li span:first-child{font-family:Georgia,serif}.recap-answer{font-size:10px;color:#52695a;margin:12px 0 0}.feedback-options{border:0;padding:0;margin:0;min-width:0}.feedback-options legend{font-size:12px;font-weight:600;margin:0 0 10px}.flag-grid{display:flex;flex-wrap:wrap;gap:9px}.flag-option{position:relative;cursor:pointer;font-size:11px;line-height:1.6}.flag-option input{position:absolute;opacity:0;width:1px;height:1px}.flag-option span{border:1px solid #c8d1c6;padding:8px 11px;border-radius:8px;display:block;background:#fff9}.flag-option input:checked+span{background:#dce6d7;border-color:#627e67;color:#27432e}.flag-option input:focus-visible+span{outline:3px solid #a65b40;outline-offset:3px}.flag-option.clear-flag{flex-basis:100%;margin-top:2px}.flag-option.clear-flag span{display:inline-block}.field-label{display:block;font-size:11px;font-weight:600;margin:20px 0 8px}.field-label small{font-weight:400;color:var(--muted)}textarea{resize:vertical;min-height:82px;width:100%;border:1px solid #c8d1c6;border-radius:10px;padding:12px;background:#fffcf6;color:var(--ink);font-size:12px;line-height:1.8}textarea::placeholder{color:#849089}.review-state{font-size:10px;color:var(--muted);margin:8px 0 0}.rating-fieldset{border:0;border-top:1px solid var(--line);padding:20px 0;margin:0;min-width:0}.rating-fieldset legend{float:left;width:100%;font-size:13px;font-weight:600;margin-bottom:12px}.rating-scale{display:flex;gap:10px;clear:both}.rating-choice{flex:1;position:relative;cursor:pointer}.rating-choice input{position:absolute;opacity:0;width:1px;height:1px}.rating-choice span{border:1px solid #c5cfc3;border-radius:9px;display:flex;align-items:center;justify-content:center;min-height:43px;font-family:Georgia,serif;font-size:16px;background:#fff8}.rating-choice input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}.rating-choice input:focus-visible+span{outline:3px solid #a65b40;outline-offset:3px}.rating-endpoints{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.rating-clear{background:none;color:var(--muted);font-size:10px;padding:5px 0;text-decoration:underline;text-underline-offset:3px}.rating-help{font-size:11px;color:var(--muted);margin:5px 0 20px}.reveal-layout{padding:48px 0 58px}.reveal-header{max-width:670px;margin:0 0 30px}.reveal-header h1{font-family:var(--serif);font-size:38px;line-height:1.5;font-weight:400;margin:0 0 15px}.reveal-header p{font-size:13px;color:var(--light-muted);line-height:1.9;max-width:590px}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.comparison-card{padding:29px}.comparison-card h2{font-size:22px;margin:18px 0 10px}.source-description{font-size:12px;color:var(--muted);line-height:1.9;min-height:65px}.comparison-result{display:flex;justify-content:space-between;gap:15px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0}.comparison-result span{font-size:11px;color:var(--muted)}.comparison-result strong{font-size:14px}.feedback-stats{display:flex;gap:25px;margin-top:18px}.feedback-stat strong{font-family:Georgia,serif;display:block;font-size:27px;font-weight:400}.feedback-stat span{font-size:10px;color:var(--muted)}.stats-detail{font-size:11px;color:var(--muted);margin:13px 0 0}.reveal-bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.preference-panel{background:var(--night-soft);border:1px solid #ffffff1c;border-radius:var(--radius);padding:28px}.preference-panel h2{font-size:16px;font-weight:500;margin:0 0 7px}.preference-panel p{color:var(--light-muted);font-size:11px;margin:0 0 17px}.preference-options{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}.preference-options .flag-option span{background:#ffffff06;color:var(--cream);border-color:#667585}.preference-options .flag-option input:checked+span{background:#dbe6d6;color:var(--ink);border-color:#dbe6d6}.export-panel{padding:26px 0 0 10px}.export-panel h2{font-size:17px;font-weight:500;margin:0 0 8px}.export-panel p{font-size:12px;color:var(--light-muted);line-height:1.9;margin:0 0 18px}.export-status{color:#c9dbbd!important;font-size:11px!important;margin-top:12px!important}.reveal-fineprint{font-size:11px;color:#adbac3;line-height:1.9;max-width:870px;margin-top:26px}.error-panel{max-width:650px;margin:60px auto;padding:40px}.error-panel h1{font-size:26px}.error-panel p{font-size:13px;color:var(--muted)}dialog{background:var(--cream);color:var(--ink);border:0;border-radius:22px;max-width:480px;width:calc(100% - 36px);padding:32px;box-shadow:0 20px 80px #0007}dialog::backdrop{background:#06101dbb;backdrop-filter:blur(5px)}dialog h2{font-size:24px;margin:0 0 15px}dialog p{font-size:13px;color:var(--muted);line-height:1.9}dialog .eyebrow{color:#8b6450;margin-bottom:10px}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:25px}dialog .primary-button,dialog .secondary-button{font-size:12px;padding:12px 16px}
+.comparison-card{align-self:start}.change-summary{border-top:1px solid var(--line);margin-top:23px;padding-top:16px}.change-summary summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-size:12px;font-weight:600;list-style:none;padding:4px 0}.change-summary summary::-webkit-details-marker{display:none}.change-summary summary:focus-visible{outline:3px solid #a65b40;outline-offset:5px;border-radius:3px}.change-summary summary span{font-size:17px;font-weight:400;color:#657a66}.change-summary[open] summary span{transform:rotate(45deg)}.change-context{font-size:10px;color:var(--muted);line-height:1.9;margin:14px 0 18px}.change-entry{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.change-entry h3{font-size:13px;font-weight:650;margin:0 0 7px}.change-reason{font-size:11px;color:#5a6a61;line-height:1.9;margin:0 0 13px}.change-version{border:1px solid #d7dbd0;border-radius:10px;background:#e8e9e1;padding:13px;margin:9px 0}.change-version.revised{background:#e3eadc;border-color:#c2cfba}.change-version h4{font-size:10px;letter-spacing:.07em;font-weight:650;color:#677466;margin:0 0 8px}.change-version p{font-size:11px;line-height:1.9;margin:0 0 7px}.change-options{font-size:10px;line-height:1.8;padding-left:20px;margin:0;color:#59665f}.change-options li+li{margin-top:4px}
+@media(min-width:1450px){.layout{min-height:740px;padding-top:74px}.side-story{padding-top:20px}.panel{padding:40px}.intro-panel{padding:43px}}
+@media(max-width:1050px){.page-shell{padding:0 30px}.layout{gap:34px;grid-template-columns:minmax(240px,.75fr) minmax(390px,1.25fr)}.side-story h1{font-size:36px}.panel{padding:28px}.header-right{gap:17px}.constellation{margin-top:12px}.question-heading{font-size:19px!important}}
+@media(max-width:760px){.page-shell{padding:0 22px}.site-header{min-height:88px}.brand{font-size:14px;gap:9px}.brand-symbol{font-size:33px}.brand small{font-size:7px;letter-spacing:.1em}.header-right{gap:14px}.local-badge{font-size:10px}.quiet-button{font-size:10px}.layout{display:flex;flex-direction:column;gap:25px;padding:30px 0 37px;min-height:0}.side-story{position:static;padding:0;width:100%}.side-story h1{font-size:28px;line-height:1.4}.side-story h1 br{display:none}.side-story h1 br:after{content:" "}.side-story .eyebrow{margin-bottom:9px;font-size:9px}.side-description{font-size:12px;max-width:100%;margin:11px 0 0}.side-story .constellation,.side-story .small-rule,.side-story .side-detail,.side-story .side-number{display:none}.side-meta{font-size:10px;margin-top:9px}.step-dots{margin-top:16px;gap:6px}.step-dot{width:13px;height:4px}.panel{width:100%;padding:25px;border-radius:19px}.intro-layout .side-story h1{font-size:41px;line-height:1.45}.intro-layout .side-story h1 br{display:block}.intro-layout .side-story{padding:5px 0 3px}.intro-layout .side-description{max-width:340px}.intro-panel h2{font-size:25px}.intro-list li{padding:15px 0}.site-footer{font-size:9px;padding:20px 0 25px;gap:15px}.question-heading{font-size:18px!important}.answer-option{min-height:61px;padding:13px}.answer-text{font-size:12px}.question-nav{margin-top:23px}.primary-button,.secondary-button{min-height:46px;font-size:12px;padding:12px 18px}.skip-area{margin-top:15px}.reveal-layout{padding:32px 0 35px}.reveal-header h1{font-size:30px}.reveal-header p{font-size:12px}.comparison-grid,.reveal-bottom{grid-template-columns:1fr;gap:16px}.comparison-card{padding:25px}.source-description{min-height:0}.export-panel{padding:15px 3px 0}.comparison-card h2{font-size:21px}.reveal-fineprint{font-size:10px}.result-title{font-size:29px!important}.dimension-labels{font-size:9px}}
+@media(max-width:390px){.page-shell{padding:0 15px}.panel{padding:22px}.local-badge{display:none}.site-footer{flex-direction:column;gap:5px}.question-nav{gap:8px}.brand small{font-size:6px}.rating-scale{gap:7px}.dialog-actions{flex-direction:column}.flag-option{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.side-story h1 em{display:inline-block}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" id="brand-link" aria-label="午夜奇遇旅行社，回到当前步骤">
+        <span class="brand-symbol" aria-hidden="true">✳</span>
+        <span>午夜奇遇旅行社<small>MIDNIGHT / LITTLE ADVENTURES</small></span>
+      </a>
+      <div class="header-right"><span class="local-badge"><i aria-hidden="true"></i> 本地体验</span><button type="button" id="reset-button" class="quiet-button">重新开始</button></div>
+    </header>
+    <main id="main" tabindex="-1"><div id="app"><p class="loading-note">正在展开今晚的星图…</p></div></main>
+    <footer class="site-footer"><span>一个关于选择的小实验 <span aria-hidden="true">↗</span></span><span>纯属娱乐 · 不作人格或心理诊断</span></footer>
+    <p id="storage-note" class="storage-note" role="status" aria-live="polite"></p>
+  </div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <span class="eyebrow">重新出发</span>
+      <h2 id="reset-title">要开启新的夜游吗？</h2>
+      <p id="reset-description">这会清除本机保存的本次答案与反馈，并重新随机安排两套测试的顺序。已下载的文件不受影响。</p>
+      <div class="dialog-actions"><button value="cancel" class="secondary-button">保留这次记录</button><button value="reset" class="primary-button">清除并重新开始</button></div>
+    </form>
+  </dialog>
+  <script>window.QUIZ_DATA={"version":"0.1.0","brief":{"schemaVersion":"1.0","id":"midnight-agency-v1","title":"如果你接管一家午夜奇遇旅行社","subtitle":"十个小决定，看看你会把旅人带向怎样的夜晚。","audience":"能阅读简体中文的成年人；低风险、纯虚构的娱乐情境","purpose":"探索本次选择的熟悉/新奇偏好与预先安排/现场决定倾向，不测量真实人格或能力","itemCount":10,"dimensions":[{"id":"novelty","label":"路线偏好","negative":"熟悉与重访","positive":"新奇与探索"},{"id":"structure","label":"安排方式","negative":"现场决定","positive":"提前安排"}],"slots":[{"id":"q1","type":"scenario","dimension":"novelty"},{"id":"q2","type":"scenario","dimension":"structure"},{"id":"q3","type":"tradeoff","dimension":"novelty"},{"id":"q4","type":"tradeoff","dimension":"structure"},{"id":"q5","type":"degree","dimension":"novelty"},{"id":"q6","type":"degree","dimension":"structure"},{"id":"q7","type":"scenario","dimension":"novelty"},{"id":"q8","type":"scenario","dimension":"structure"},{"id":"q9","type":"tradeoff","dimension":"novelty"},{"id":"q10","type":"tradeoff","dimension":"structure"}],"requirements":["两组遵守相同槽位、评分契约和质量要求；不要求同一套题干或措辞。","共4题情境选择、4题强制取舍、2题程度选择。情境/程度题3至5个实质选项，强制取舍允许2个实质选项；不要把所有题改为四档量表。","情境题表达一个明确任务；取舍题要有真实互斥的时间或资源限制，且两侧同等值得尊重。","每个选项只给该题主维度加分；整数权重在-2到2之间，含义与方向可说明。至少涵盖正负两侧。","避免道德高低、能力优劣、收入条件或真实风险混入偏好。场景中的安全、费用与可用时间应尽量等价。","每题提供独立的无法选择/跳过出口，不计分、不当作零分。至少3种具体场景，避免同义反复。","趣味来自午夜旅行社的具体情境和选择，不来自无法解释的颜色到人格映射。","字数建议：题干不超过140字，选项不超过50字。"],"scoring":{"version":"midnight-score-v1","weightMin":-2,"weightMax":2,"minAnsweredPerDimension":3,"neutralBand":0.2,"normalization":"mean answered weight / 2","missing":"exclude; no result classification if either dimension has fewer than 3 answers","ties":"abs(normalized score) \u003c= 0.2 yields mixed; show neighboring tendencies","results":[{"id":"familiar_planned","title":"灯塔守望员","novelty":-1,"structure":1,"description":"你这次更愿意重访有温度的地方，也倾向提前把行程照顾妥当。你的旅行社像一盏准时亮起的灯。"},{"id":"familiar_spontaneous","title":"月巷漫游者","novelty":-1,"structure":-1,"description":"你这次偏爱熟悉的街巷，同时愿意把节奏交给当下。目的地可以是老地方，今晚的走法仍然自由。"},{"id":"novel_planned","title":"星图策展人","novelty":1,"structure":1,"description":"你这次喜欢未见过的风景，也愿意先画出一张路线图。把新鲜体验整理成可抵达的旅程，是这份选择的共同线索。"},{"id":"novel_spontaneous","title":"流星拾荒者","novelty":1,"structure":-1,"description":"你这次倾向陌生的风景，也愿意边走边决定。你的旅行社常在计划之外，拾到一枚值得收藏的夜晚。"}]}},"quizzes":[{"schemaVersion":"1.0","id":"baseline-v1","title":"如果你接管一家午夜奇遇旅行社","subtitle":"十个小决定，看看你会把旅人带向怎样的夜晚。","version":1,"items":[{"id":"q1","version":1,"type":"scenario","dimension":"novelty","prompt":"今晚旅行社只开一条路线。四条路线都安全、同价、耗时相同，你最想把哪一条挂到门口？","options":[{"id":"a","text":"再走一次熟悉的月光街，拜访老店主","weights":{"novelty":-2}},{"id":"b","text":"走熟悉的月光街，顺路看看新开的橱窗","weights":{"novelty":-1}},{"id":"c","text":"去没走过的雾港，但先找一家熟悉的连锁小店","weights":{"novelty":1}},{"id":"d","text":"去从未开放过的星屑车站，看看那里是什么样","weights":{"novelty":2}}],"rationale":"在安全、费用、时间相同的虚构路线之间观察熟悉与新奇偏好。"},{"id":"q2","version":1,"type":"scenario","dimension":"structure","prompt":"你要带一位随和的旅人游览三处夜景，先后顺序都可行。出门前，你更愿意怎样准备？","options":[{"id":"a","text":"先定好三站顺序和每站停留时间","weights":{"structure":2}},{"id":"b","text":"定好三站顺序，停多久到现场再看","weights":{"structure":1}},{"id":"c","text":"只定第一站，剩下两站随心安排","weights":{"structure":-1}},{"id":"d","text":"三站先放进口袋，出门后再决定先去哪","weights":{"structure":-2}}],"rationale":"比较安排发生在出门前还是现场，不将准备程度等同责任心。"},{"id":"q3","version":1,"type":"tradeoff","dimension":"novelty","prompt":"午夜电台同时播出两档节目，你今晚只能收听其中一档，之后也没有回放。你更想选哪一个？","options":[{"id":"a","text":"最喜欢的说书人，重讲那则听过仍会笑的故事","weights":{"novelty":-2}},{"id":"b","text":"从没听过的说书人，讲一个主题正合心意的新故事","weights":{"novelty":2}}],"rationale":"用不可兼听的约束呈现重访与尝新的取舍；熟人喜爱程度可能影响选择，需试答。"},{"id":"q4","version":1,"type":"tradeoff","dimension":"structure","prompt":"旅行社只能采用一种订票方式。两种票同价，都会保证今晚有座，你愿意选择哪种规则？","options":[{"id":"a","text":"现在选定班次，今晚按这个时间出发","weights":{"structure":2}},{"id":"b","text":"到车站再选班次，让出发时间跟着心情走","weights":{"structure":-2}}],"rationale":"在座位与价格等价下比较提前承诺和保留当下选择。"},{"id":"q5","version":1,"type":"degree","dimension":"novelty","prompt":"假设花费、排队和安全状况相同，听到“今晚的终点是一个你从没去过的地方”，你有多想去看看？","options":[{"id":"a","text":"完全不想，还是更想回熟悉的地方","weights":{"novelty":-2}},{"id":"b","text":"不太想，除非没有熟悉的路线","weights":{"novelty":-1}},{"id":"c","text":"都可以，没有明显偏好","weights":{"novelty":0}},{"id":"d","text":"挺想，愿意把它放在优先考虑的位置","weights":{"novelty":1}},{"id":"e","text":"非常想，这正是今晚最吸引我的部分","weights":{"novelty":2}}],"rationale":"一个明确程度任务，提供中点；只测新地点吸引力。"},{"id":"q6","version":1,"type":"degree","dimension":"structure","prompt":"明晚有两小时完全由你安排的夜游。知道出发前行程已经排好，会让你觉得多自在？","options":[{"id":"a","text":"很不自在，我更喜欢到了现场再决定","weights":{"structure":-2}},{"id":"b","text":"有些不自在，想多留一点临时决定的空间","weights":{"structure":-1}},{"id":"c","text":"没有明显差别","weights":{"structure":0}},{"id":"d","text":"比较自在，心里有安排会轻松些","weights":{"structure":1}},{"id":"e","text":"非常自在，按事先安排出发正合我意","weights":{"structure":2}}],"rationale":"通过安排完毕后的舒适感观察结构偏好，不推断焦虑或能力。"},{"id":"q7","version":1,"type":"scenario","dimension":"novelty","prompt":"午夜小馆的四份点心都符合你的口味禁忌，分量和价格一样。你更想把哪份放进旅行社的夜宵盒？","options":[{"id":"a","text":"每次来都点、一直喜欢的招牌点心","weights":{"novelty":-2}},{"id":"b","text":"招牌点心的新形状，味道和以前相同","weights":{"novelty":-1}},{"id":"c","text":"熟悉食材的新组合，还没尝过这种搭配","weights":{"novelty":1}},{"id":"d","text":"从未吃过的当地特色，听介绍很合口味","weights":{"novelty":2}}],"rationale":"用低风险夜宵情境观察熟悉程度，但食物偏好未必迁移到路线偏好。"},{"id":"q8","version":1,"type":"scenario","dimension":"structure","prompt":"你有四张景点卡，每一处都能随时进入，也不用预约。带旅人出门时，你想怎样用这些卡？","options":[{"id":"a","text":"按排好的顺序装订，照着走","weights":{"structure":2}},{"id":"b","text":"先排出顺序，遇到想停留的地方再调整","weights":{"structure":1}},{"id":"c","text":"只挑一张开场，下一张到现场再选","weights":{"structure":-1}},{"id":"d","text":"全部带着，每到一个路口再决定去哪","weights":{"structure":-2}}],"rationale":"用景点卡具象化规划选择；与q2相似，重复程度需后续评价。"},{"id":"q9","version":1,"type":"tradeoff","dimension":"novelty","prompt":"你只有一枚通行币，两场夜间展览今晚结束，无法兼顾。介绍听起来同样有趣，你愿意把币投向哪里？","options":[{"id":"a","text":"最喜欢的星空展再访场，这次可以慢慢重看","weights":{"novelty":-2}},{"id":"b","text":"第一次遇见的潮汐展，看看全新的作品","weights":{"novelty":2}}],"rationale":"在一次机会约束下比较重访喜爱体验与未知新体验，明确无法兼顾。"},{"id":"q10","version":1,"type":"tradeoff","dimension":"structure","prompt":"旅人交给你今晚的最后一小时，两种玩法都受欢迎、都能按时结束。旅行社今晚只能发行一种路线卡，你选哪张？","options":[{"id":"a","text":"定程卡：出发前把这一小时的去处全部写定","weights":{"structure":2}},{"id":"b","text":"留白卡：边走边商量下一站，直到结束","weights":{"structure":-2}}],"rationale":"以固定卡片规则让两种安排方式成为真实取舍；仍需检查是否过于容易猜测映射。"}]},{"schemaVersion":"1.0","id":"pipeline-v2","title":"如果你接管一家午夜奇遇旅行社","subtitle":"十个小决定，看看你会把旅人带向怎样的夜晚。所有方案都安全、可负担；没有合适答案时可以跳过。","version":2,"items":[{"id":"q1","version":1,"type":"scenario","dimension":"novelty","prompt":"午夜地图柜打开了。三条路线都已确认安全，时间和费用相同。今晚你最想带队走哪条？","options":[{"id":"a","text":"熟悉的灯笼巷，每个转角都有旧回忆","weights":{"novelty":-2}},{"id":"b","text":"前半段走灯笼巷，后半段去没走过的街区","weights":{"novelty":0}},{"id":"c","text":"全程没走过的街区，看看新的夜景","weights":{"novelty":2}}],"rationale":"在等价安全和成本下，按选择中未经历路段的比例区分熟悉与新奇；不以带队能力评分。"},{"id":"q2","version":1,"type":"scenario","dimension":"structure","prompt":"今晚三个站点已经选好，旅客对安排都没有特殊要求。无论哪种方式都能顺利完成，你会怎样填写发车告示？","options":[{"id":"a","text":"出发前写好站点顺序和各站停留时间","weights":{"structure":2}},{"id":"b","text":"先写站点顺序，停留时间到站再定","weights":{"structure":0}},{"id":"c","text":"只列三个站点，顺序和停留时间边走边定","weights":{"structure":-2}}],"rationale":"路线内容固定，区别仅为决定在出发前还是现场作出；混合方式是实际可执行的安排。"},{"id":"q3","version":2,"type":"tradeoff","dimension":"novelty","prompt":"月光摆渡站有四条水道：两条你很熟悉，两条你没去过。各需半小时，安全与费用相同。你只有两张券，每条今晚只能游一次。你会怎样选？","options":[{"id":"a","text":"选两条熟悉的水道，重看喜欢的夜景","weights":{"novelty":-2}},{"id":"b","text":"熟悉和没去过的水道各选一条","weights":{"novelty":0}},{"id":"c","text":"选两条没去过的水道，看两段新风景","weights":{"novelty":2}}],"rationale":"固定两次且每条只能游一次；选择的两段风景中，未经历内容占零、一或两段。"},{"id":"q4","version":2,"type":"tradeoff","dimension":"structure","prompt":"今晚有两次接驳，每次只能选一种安排：出发前锁定时刻，或到站再选。两种方式同价、等候相同且保证有车。你愿意把这两次怎样安排？","options":[{"id":"a","text":"两次都在出发前锁定时刻","weights":{"structure":2}},{"id":"b","text":"一次提前锁定、一次到站再选；哪次由我定","weights":{"structure":0}},{"id":"c","text":"两次都到站再选时刻","weights":{"structure":-2}}],"rationale":"每次接驳只有一种决策时点；混合选项覆盖两种先后组合，提前与现场均不带来费用、等候或车辆保障差异。"},{"id":"q5","version":2,"type":"degree","dimension":"novelty","prompt":"你要从看过和没看过的夜景中，选十张卡片装饰车厢；画质和风格都合你心意。你想放几张自己没见过的风景？请选择对应范围。","options":[{"id":"a","text":"0–1 张，几乎全是熟悉风景","weights":{"novelty":-2}},{"id":"b","text":"2–3 张，以熟悉风景为主","weights":{"novelty":-1}},{"id":"c","text":"4–6 张，新旧大致各半","weights":{"novelty":0}},{"id":"d","text":"7–8 张，以没见过的风景为主","weights":{"novelty":1}},{"id":"e","text":"9–10 张，几乎全是没见过的风景","weights":{"novelty":2}}],"rationale":"五个不重叠的整数区间覆盖 0 到 10 张；等级权重是约定，不能当成等距心理量。"},{"id":"q6","version":1,"type":"degree","dimension":"structure","prompt":"五个停靠点你都熟悉，怎么排列都不影响路程或开放时间。发车前，你通常想把顺序确定到什么程度？","options":[{"id":"a","text":"不先定，到每一站再选下一站","weights":{"structure":-2}},{"id":"b","text":"只定第一站，后面现场选","weights":{"structure":-1}},{"id":"c","text":"定好前两三站，剩下现场选","weights":{"structure":1}},{"id":"d","text":"五站顺序全部定好","weights":{"structure":2}}],"rationale":"保持地点及实际可行性相同，按出发前已确定的顺序范围评分；题目不评价是否善于安排行程。"},{"id":"q7","version":2,"type":"scenario","dimension":"novelty","prompt":"同一位你熟悉的主持人录了三期夜游节目，时长相同，风格都合你心意。今晚你更想在车厢播放哪一期？","options":[{"id":"a","text":"整期都听过，想再听一次熟悉的故事","weights":{"novelty":-2}},{"id":"b","text":"前半段是听过的故事，后半段是全新内容","weights":{"novelty":0}},{"id":"c","text":"整期都是我没听过的内容","weights":{"novelty":2}}],"rationale":"固定主持人和节目风格，仅比较内容的新旧构成；混合项改为新旧各半并按约定计 0 分。"},{"id":"q8","version":1,"type":"scenario","dimension":"structure","prompt":"云台休息站有盖章、听钟、看星图三项你熟悉的活动。时间足够全部参加，怎么排都能完成。你会何时决定顺序？","options":[{"id":"a","text":"出发去休息站前就排好三项顺序","weights":{"structure":2}},{"id":"b","text":"先决定第一项，余下两项到场再排","weights":{"structure":0}},{"id":"c","text":"到场后看当时心情，再决定先做什么","weights":{"structure":-2}}],"rationale":"活动内容和总量不变，仅比较提前与现场决定；不把跳过活动误当成随性。"},{"id":"q9","version":1,"type":"tradeoff","dimension":"novelty","prompt":"一夜故事剧场的两场演出同时开始，你只有一张票，也不能中途换场。两场时长、口碑和风格相当。你把票投给哪场？","options":[{"id":"a","text":"重演我喜欢的老故事，回到熟悉的情节","weights":{"novelty":-2}},{"id":"b","text":"一部我从未听过的新故事，第一次走进情节","weights":{"novelty":2}}],"rationale":"同时开场和一张票形成实质取舍；同等可接受的演出条件下比较重访和初次体验。"},{"id":"q10","version":2,"type":"tradeoff","dimension":"structure","prompt":"闭店纪念仪式共二十分钟，必须完成同样的三项活动。自动主持器负责执行和总计时，只能读取一张安排卡。你会放入哪张？","options":[{"id":"a","text":"顺序卡：现在确定三项顺序和各项时长","weights":{"structure":2}},{"id":"b","text":"即兴卡：每段开始选剩余项目，时间由主持器调平","weights":{"structure":-2}}],"rationale":"两卡都完成相同三项且总时长相同；区别是预先确定还是逐段选择。主持器排除执行、记忆和总计时能力差异。"}]}],"reveal":{"baseline":{"label":"Baseline · 直接生成","description":"同一份设计简报、题型配额与评分契约，一次直接创作完整测试。未做语义返修。"},"pipeline":{"label":"Pipeline · 分阶段设计","description":"蓝图 → 初稿 → 单题审计 → 合成答题 → 全局审计 → 修订 → 复审。改动有记录，仍待真人检验。","changes":[{"itemId":"q3","findingIds":["F01"],"before":{"id":"q3","version":1,"type":"tradeoff","dimension":"novelty","prompt":"月光摆渡站只给你两张等值游览券，今晚用完不能加领。老运河和新开水道同样安全、各需半小时，任一条都可游两次。你怎样用券？","options":[{"id":"a","text":"两张都用在很熟悉的老运河","weights":{"novelty":-2}},{"id":"b","text":"老运河、新开水道各用一张","weights":{"novelty":0}},{"id":"c","text":"两张都用在尚未去过的新开水道","weights":{"novelty":2}}],"rationale":"两张券构成真实的总量限制；混合选择有实际含义。新水道的选择代表接受未经历体验。"},"after":{"id":"q3","version":2,"type":"tradeoff","dimension":"novelty","prompt":"月光摆渡站有四条水道：两条你很熟悉，两条你没去过。各需半小时，安全与费用相同。你只有两张券，每条今晚只能游一次。你会怎样选？","options":[{"id":"a","text":"选两条熟悉的水道，重看喜欢的夜景","weights":{"novelty":-2}},{"id":"b","text":"熟悉和没去过的水道各选一条","weights":{"novelty":0}},{"id":"c","text":"选两条没去过的水道，看两段新风景","weights":{"novelty":2}}],"rationale":"固定两次且每条只能游一次；选择的两段风景中，未经历内容占零、一或两段。"},"reason":"原稿把同一新水道游两次，第二次已不再是首次；改为互不重复的水道，使权重依据与体验构成相符。"},{"itemId":"q4","findingIds":["F02","G02"],"before":{"id":"q4","version":1,"type":"tradeoff","dimension":"structure","prompt":"调度台给你两枚币，分别管今晚两次接驳。每枚只能选：现在锁定接驳时刻，或到站再选。两种方式同价且保证有车，币不能复制。你怎么分配？","options":[{"id":"a","text":"两次都现在锁定时刻","weights":{"structure":2}},{"id":"b","text":"第一次提前锁定，第二次到站再选","weights":{"structure":0}},{"id":"c","text":"两次都到站再选时刻","weights":{"structure":-2}}],"rationale":"每次接驳只能选择一种决策时点，车辆保障和费用固定；按提前安排的次数给分。"},"after":{"id":"q4","version":2,"type":"tradeoff","dimension":"structure","prompt":"今晚有两次接驳，每次只能选一种安排：出发前锁定时刻，或到站再选。两种方式同价、等候相同且保证有车。你愿意把这两次怎样安排？","options":[{"id":"a","text":"两次都在出发前锁定时刻","weights":{"structure":2}},{"id":"b","text":"一次提前锁定、一次到站再选；哪次由我定","weights":{"structure":0}},{"id":"c","text":"两次都到站再选时刻","weights":{"structure":-2}}],"rationale":"每次接驳只有一种决策时点；混合选项覆盖两种先后组合，提前与现场均不带来费用、等候或车辆保障差异。"},"reason":"补上先临场后预定的组合，并移除不必要的调度币隐喻；保留两次安排不可重复分配的取舍。"},{"itemId":"q5","findingIds":["F03"],"before":{"id":"q5","version":1,"type":"degree","dimension":"novelty","prompt":"你要从看过和没看过的夜景中，选十张卡片装饰车厢；画质和风格都合你心意。你希望其中有多少张是自己没见过的风景？","options":[{"id":"a","text":"0 张，全部是熟悉的风景","weights":{"novelty":-2}},{"id":"b","text":"2 张，多保留熟悉的风景","weights":{"novelty":-1}},{"id":"c","text":"5 张，新旧各半","weights":{"novelty":0}},{"id":"d","text":"8 张，以没见过的风景为主","weights":{"novelty":1}},{"id":"e","text":"10 张，全部是没见过的风景","weights":{"novelty":2}}],"rationale":"用具体数量表达新奇偏好的程度；计分是约定的有序等级，不声称心理距离等距。"},"after":{"id":"q5","version":2,"type":"degree","dimension":"novelty","prompt":"你要从看过和没看过的夜景中，选十张卡片装饰车厢；画质和风格都合你心意。你想放几张自己没见过的风景？请选择对应范围。","options":[{"id":"a","text":"0–1 张，几乎全是熟悉风景","weights":{"novelty":-2}},{"id":"b","text":"2–3 张，以熟悉风景为主","weights":{"novelty":-1}},{"id":"c","text":"4–6 张，新旧大致各半","weights":{"novelty":0}},{"id":"d","text":"7–8 张，以没见过的风景为主","weights":{"novelty":1}},{"id":"e","text":"9–10 张，几乎全是没见过的风景","weights":{"novelty":2}}],"rationale":"五个不重叠的整数区间覆盖 0 到 10 张；等级权重是约定，不能当成等距心理量。"},"reason":"让四张、六张等原来遗漏的合理数量有明确位置，而不要求答题者擅自猜测取近似值。"},{"itemId":"q7","findingIds":["F05","G01"],"before":{"id":"q7","version":1,"type":"scenario","dimension":"novelty","prompt":"夜航电台准备了三段同样长的节目，声音风格都合你心意。今晚你更想在车厢里播放哪一段？","options":[{"id":"a","text":"已经听过很多次的那段，连停顿都熟悉","weights":{"novelty":-2}},{"id":"b","text":"熟悉的主持人，讲一段从没听过的内容","weights":{"novelty":1}},{"id":"c","text":"没听过的主持人，讲一段全新的内容","weights":{"novelty":2}}],"rationale":"正向选项包含未经历内容；熟悉主持人的新内容兼有熟悉与新鲜线索，给予较小正权重。"},"after":{"id":"q7","version":2,"type":"scenario","dimension":"novelty","prompt":"同一位你熟悉的主持人录了三期夜游节目，时长相同，风格都合你心意。今晚你更想在车厢播放哪一期？","options":[{"id":"a","text":"整期都听过，想再听一次熟悉的故事","weights":{"novelty":-2}},{"id":"b","text":"前半段是听过的故事，后半段是全新内容","weights":{"novelty":0}},{"id":"c","text":"整期都是我没听过的内容","weights":{"novelty":2}}],"rationale":"固定主持人和节目风格，仅比较内容的新旧构成；混合项改为新旧各半并按约定计 0 分。"},"reason":"原稿同时变化主持人与内容熟悉度，且缺少一种组合；通过固定主持人缩小比较范围，避免把声音偏好计入内容探索。"},{"itemId":"q10","findingIds":["F04"],"before":{"id":"q10","version":1,"type":"tradeoff","dimension":"structure","prompt":"闭店前有二十分钟纪念仪式。自动主持器只能读取一张卡，执行和计时都由它负责；两张卡包含相同活动，你会放入哪张？","options":[{"id":"a","text":"顺序卡：现在确定活动顺序和每段时长","weights":{"structure":2}},{"id":"b","text":"即兴卡：每段开始时再选活动和时长","weights":{"structure":-2}}],"rationale":"只有一个卡槽，无法兼用两种安排；自动主持排除记忆及执行能力差异，评分依据是决定时点。"},"after":{"id":"q10","version":2,"type":"tradeoff","dimension":"structure","prompt":"闭店纪念仪式共二十分钟，必须完成同样的三项活动。自动主持器负责执行和总计时，只能读取一张安排卡。你会放入哪张？","options":[{"id":"a","text":"顺序卡：现在确定三项顺序和各项时长","weights":{"structure":2}},{"id":"b","text":"即兴卡：每段开始选剩余项目，时间由主持器调平","weights":{"structure":-2}}],"rationale":"两卡都完成相同三项且总时长相同；区别是预先确定还是逐段选择。主持器排除执行、记忆和总计时能力差异。"},"reason":"明确即兴卡不能漏做或重复活动，把两种卡的区别收窄到安排时点；虚构自动调平机制仍待真人理解验证。"}]}},"provenance":{"mode":"codex-authored-replay","externalApiCalls":0,"baseline":{"executionMode":"codex-authored","flow":"baseline","createdDate":"2026-12-01","author":"Codex main agent in the interactive development session","modelId":"not exposed as a verifiable API model identifier","externalApiCalls":0,"apiCost":null,"source":"A single direct authoring pass with the shared brief and quality requirements; saved before seeing the pipeline output.","promptSummary":"Read examples/midnight/brief.json and work/v01-contract.md; directly generate a complete 10-item Chinese quiz obeying the shared item-type slots, scoring contract, audience and quality requirements. Do not deliberately weaken baseline. Return the declared quiz JSON structure.","semanticRevisionRounds":0,"limitations":["This is a real Codex-authored sample, not a recorded third-party API response.","The precise token usage, sampling parameters and per-sample cost are unavailable; do not report them as zero cost.","The authoring agent knows the project purpose. This is a development demonstration, not a blinded randomized generation experiment.","Rationales identify intended mappings and uncertainties; they are not an extra audit or evidence of validity."]},"pipeline":{"schemaVersion":"1.0","flow":"pipeline","executionMode":"codex-authored","provider":"Codex current session","authoredOn":"2026-12-01","userTimezone":"Asia/Shanghai","exactModelId":null,"modelPrecision":"当前会话未提供可核查的精确部署模型 ID；不虚构 API 模型名或版本。","externalApiCalls":0,"externalModelSampling":false,"statisticallyIndependent":false,"generation":"当前 Codex 会话按阶段实际编写内容，逐阶段落盘；不是回放时新生成，也不是第三方 API 自动实验。","stageOrder":["01-blueprint.json","02-items.json","03-item-audit.json","04-simulation.json","05-global-audit.json","06-revision.json","07-final-audit.json"],"sourceBrief":{"path":"../brief.json","sha256":"1c34b1122bedd005107ed4d68daf2ec6ddfafa3adeeeef2e6dcb48c64d2708e3"},"artifacts":[{"file":"01-blueprint.json","sha256":"af90df723e378a7b01551967c31c0d394d9bb702525ce71b12ba1b9229fe8bff"},{"file":"02-items.json","sha256":"273de05bbe5343e386a082cf183fec96da610c48572681e80bc490d3a2bbe329"},{"file":"03-item-audit.json","sha256":"4c0541ebe1b202909be9161236d485eb659360c03071ec79917b393049ff8858"},{"file":"04-simulation.json","sha256":"4bef6b57659cd64fcfd7bce7a51ba789879d7bc76a211819bf1abc83980aef00"},{"file":"05-global-audit.json","sha256":"a35929c26b0d151593626d8a17628f39e7e72f81ac495a79ef48ebe50e54c4e9"},{"file":"06-revision.json","sha256":"e5e83bbbf25dcdda0bee2de7a196eb7d95638713241c838b70cae3a627700a5c"},{"file":"07-final-audit.json","sha256":"424cf6de67fb41cdca3dd75eeada6050d9a4d4df8518275ef1dbf44f335d2ca8"},{"file":"prompt-summaries.json","sha256":"9fd21487cd4f05965231e076eaddbfc19e657afd5b10f0c21b2e9e34dbfccab8"},{"file":"verify-content.mjs","sha256":"73a0a2dbbf2048c9dfd70c861218ee003367c7618b179a3bc76e1abe0d20daeb"},{"file":"verification-log.json","sha256":"4dd4653cfbf9cceb1048e5e733336f0ba89058e66a4d54937fb5d39433c682cb"}],"separation":{"baselineFilesRead":false,"sharedInputs":"仅共享 brief 与实现契约；未读取或借用 baseline 题目。","auditIndependence":"审计、模拟、修订由同一会话完成，互相可见；不是独立评委或独立盲采样。"},"syntheticResponses":{"scenarios":8,"itemResponses":80,"humanParticipants":0,"interpretation":"针对预设边界条件的合成压力场景，不代表人口样本。"},"revision":{"initialQuizId":"pipeline-v1","finalQuizId":"pipeline-v2","changedItems":["q3","q4","q5","q7","q10"],"initialPreserved":true},"runtimeEvidence":{"jsonAndSchemaCheckedWith":"Node and repository engine/scoring.js","enumeratedCompleteAnswerPaths":58320,"allFourResultsReachable":true,"mixedReachable":true,"reproductionScript":"verify-content.mjs","executionLog":"verification-log.json"},"usage":{"tokens":null,"cost":null,"reason":"当前会话没有可核查的逐阶段 token 和实际账单数据。"},"risks":["SHA-256 固定的是当前文件内容，不是签名或独立生成来源证明。","权重和改写仍可能有偏差。"],"limitations":["没有真人研究、独立盲评或相对 baseline 的统计比较。","最终版本没有重新进行独立合成采样。","结构验证与结果可达性不能证明娱乐体验、效度或质量改进。"]},"disclaimer":"这是本轮 Codex 创作样例的本地体验，不是独立 API 对照实验。模拟反馈不是你的作答，也不是调查样本。"}};</script>
+  <script>(()=>{// Pure ESM: the same validation and scoring code is embedded in the offline page.
+const DIMENSIONS = ['novelty', 'structure'];
+const ITEM_TYPES = ['scenario', 'tradeoff', 'degree'];
+function requireValue(condition, message) { if (!condition) throw new Error(message); }
+function object(value, label) {
+  requireValue(value !== null && typeof value === 'object' && !Array.isArray(value)
+    && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null), `${label} must be an object`);
+}
+function keys(value, required, optional, label) {
+  object(value, label);
+  for (const key of required) requireValue(Object.hasOwn(value, key), `${label}.${key} is required`);
+  for (const key of Object.keys(value)) requireValue([...required, ...optional].includes(key), `${label}.${key} is unknown`);
+}
+function string(value, label) { requireValue(typeof value === 'string' && value.trim().length > 0, `${label} must be a nonempty string`); }
+function identifier(value, label) { string(value, label); requireValue(/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(value), `${label} is not a safe ID`); }
+function integer(value, min, max, label) { requireValue(Number.isInteger(value) && value >= min && value <= max, `${label} must be an integer in [${min}, ${max}]`); }
+function unique(values, label) { requireValue(new Set(values).size === values.length, `${label} must be unique`); }
+
+function validateBrief(brief) {
+  keys(brief, ['schemaVersion', 'id', 'title', 'subtitle', 'audience', 'purpose', 'itemCount', 'dimensions', 'slots', 'requirements', 'scoring'], [], 'brief');
+  requireValue(brief.schemaVersion === '1.0', 'Unsupported brief schemaVersion');
+  identifier(brief.id, 'brief.id');
+  for (const name of ['title', 'subtitle', 'audience', 'purpose']) string(brief[name], `brief.${name}`);
+  integer(brief.itemCount, 1, 100, 'brief.itemCount');
+  requireValue(Array.isArray(brief.dimensions) && brief.dimensions.length === 2, 'V0.1 requires exactly two dimensions');
+  for (const dimension of brief.dimensions) {
+    keys(dimension, ['id', 'label', 'negative', 'positive'], [], 'dimension');
+    requireValue(DIMENSIONS.includes(dimension.id), 'V0.1 supports only novelty and structure');
+    for (const name of ['label', 'negative', 'positive']) string(dimension[name], `dimension.${name}`);
+  }
+  unique(brief.dimensions.map(d => d.id), 'dimension IDs');
+  requireValue(Array.isArray(brief.slots) && brief.slots.length === brief.itemCount, 'brief.slots must match itemCount');
+  for (const slot of brief.slots) {
+    keys(slot, ['id', 'type', 'dimension'], [], 'slot'); identifier(slot.id, 'slot.id');
+    requireValue(ITEM_TYPES.includes(slot.type), `Unsupported slot type: ${slot.type}`);
+    requireValue(DIMENSIONS.includes(slot.dimension), `Unknown slot dimension: ${slot.dimension}`);
+  }
+  unique(brief.slots.map(s => s.id), 'slot IDs');
+  requireValue(Array.isArray(brief.requirements) && brief.requirements.length > 0, 'brief.requirements must be nonempty');
+  brief.requirements.forEach((r, i) => string(r, `requirements[${i}]`));
+  const scoring = brief.scoring;
+  keys(scoring, ['version', 'weightMin', 'weightMax', 'minAnsweredPerDimension', 'neutralBand', 'normalization', 'missing', 'ties', 'results'], [], 'scoring');
+  identifier(scoring.version, 'scoring.version');
+  requireValue(scoring.weightMin === -2 && scoring.weightMax === 2, 'V0.1 requires weights from -2 to 2');
+  requireValue(scoring.normalization === 'mean answered weight / 2', 'Unsupported normalization');
+  integer(scoring.minAnsweredPerDimension, 1, brief.itemCount, 'minAnsweredPerDimension');
+  requireValue(typeof scoring.neutralBand === 'number' && Number.isFinite(scoring.neutralBand) && scoring.neutralBand >= 0 && scoring.neutralBand < 1, 'neutralBand must be in [0, 1)');
+  string(scoring.missing, 'scoring.missing'); string(scoring.ties, 'scoring.ties');
+  for (const dimension of DIMENSIONS) requireValue(brief.slots.filter(s => s.dimension === dimension).length >= scoring.minAnsweredPerDimension, `${dimension} has too few slots for minimum answers`);
+  requireValue(Array.isArray(scoring.results) && scoring.results.length === 4, 'Exactly four directional results are required');
+  for (const result of scoring.results) {
+    keys(result, ['id', 'title', 'novelty', 'structure', 'description'], [], 'result');
+    identifier(result.id, 'result.id'); string(result.title, 'result.title'); string(result.description, 'result.description');
+    requireValue(!['mixed', 'insufficient'].includes(result.id), 'Reserved result ID');
+    for (const dimension of DIMENSIONS) requireValue(result[dimension] === -1 || result[dimension] === 1, `result.${dimension} must be -1 or 1`);
+  }
+  unique(scoring.results.map(r => r.id), 'result IDs');
+  unique(scoring.results.map(r => `${r.novelty}/${r.structure}`), 'result direction pairs');
+  return true;
+}
+
+function validateQuiz(quiz, brief) {
+  validateBrief(brief);
+  keys(quiz, ['schemaVersion', 'id', 'title', 'subtitle', 'version', 'items'], [], 'quiz');
+  requireValue(quiz.schemaVersion === '1.0', 'Unsupported quiz schemaVersion');
+  identifier(quiz.id, 'quiz.id'); string(quiz.title, 'quiz.title'); string(quiz.subtitle, 'quiz.subtitle');
+  integer(quiz.version, 1, Number.MAX_SAFE_INTEGER, 'quiz.version');
+  requireValue(Array.isArray(quiz.items) && quiz.items.length === brief.itemCount, 'quiz item count does not match brief');
+  unique(quiz.items.map(item => item?.id), 'item IDs');
+  for (const [index, item] of quiz.items.entries()) {
+    keys(item, ['id', 'version', 'type', 'dimension', 'prompt', 'options', 'rationale'], [], `item[${index}]`);
+    const slot = brief.slots[index];
+    requireValue(item.id === slot.id && item.type === slot.type && item.dimension === slot.dimension, `Item ${index + 1} must match slot ${slot.id}`);
+    integer(item.version, 1, Number.MAX_SAFE_INTEGER, 'item.version');
+    string(item.prompt, 'item.prompt'); string(item.rationale, 'item.rationale');
+    const minimum = item.type === 'tradeoff' ? 2 : 3;
+    requireValue(Array.isArray(item.options) && item.options.length >= minimum && item.options.length <= 5, `${item.id} needs ${minimum}–5 options`);
+    unique(item.options.map(option => option?.id), `${item.id} option IDs`);
+    for (const option of item.options) {
+      keys(option, ['id', 'text', 'weights'], [], `${item.id}.option`);
+      identifier(option.id, 'option.id'); string(option.text, 'option.text');
+      keys(option.weights, [item.dimension], [], 'option.weights');
+      integer(option.weights[item.dimension], -2, 2, 'option weight');
+    }
+    const weights = item.options.map(o => o.weights[item.dimension]);
+    requireValue(weights.some(w => w < 0) && weights.some(w => w > 0), `${item.id} must cover both scoring directions`);
+  }
+  return true;
+}
+
+function scoreQuiz(quiz, answers, brief) {
+  validateQuiz(quiz, brief); object(answers, 'answers');
+  const items = new Map(quiz.items.map(item => [item.id, item]));
+  for (const [itemId, optionId] of Object.entries(answers)) {
+    requireValue(items.has(itemId), `Unknown answer item: ${itemId}`);
+    if (optionId === null) continue;
+    requireValue(typeof optionId === 'string' && items.get(itemId).options.some(o => o.id === optionId), `Unknown answer option: ${itemId}/${String(optionId)}`);
+  }
+  const dimensions = {}; const evidence = [];
+  for (const dimension of DIMENSIONS) {
+    const group = quiz.items.filter(i => i.dimension === dimension);
+    let sum = 0; let answered = 0;
+    for (const item of group) {
+      if (!Object.hasOwn(answers, item.id) || answers[item.id] === null) continue;
+      const option = item.options.find(o => o.id === answers[item.id]);
+      sum += option.weights[dimension]; answered++;
+      evidence.push({ itemId: item.id, optionId: option.id, text: option.text, dimension, weight: option.weights[dimension] });
+    }
+    const score = answered === 0 ? null : sum / answered / 2;
+    const direction = score === null || Math.abs(score) <= brief.scoring.neutralBand + 1e-12 ? 0 : (score < 0 ? -1 : 1);
+    dimensions[dimension] = { score, answered, total: group.length, direction };
+  }
+  evidence.sort((a, b) => quiz.items.findIndex(i => i.id === a.itemId) - quiz.items.findIndex(i => i.id === b.itemId));
+  const answered = evidence.length;
+  const insufficient = DIMENSIONS.some(d => dimensions[d].answered < brief.scoring.minAnsweredPerDimension);
+  let result;
+  if (insufficient) result = { id: 'insufficient', title: '先留一点空白', description: `每个方向至少需要 ${brief.scoring.minAnsweredPerDimension} 个有效回答，才能给出本次娱乐结果。跳过不会被算作中间分。` };
+  else if (DIMENSIONS.some(d => dimensions[d].direction === 0)) result = { id: 'mixed', title: '交界处的旅行家', description: '本次选择至少有一个方向处在中间区域，可能随场景而变化。可以同时参考相邻倾向，不必强行归类。' };
+  else {
+    const matched = brief.scoring.results.find(r => DIMENSIONS.every(d => r[d] === dimensions[d].direction));
+    result = { id: matched.id, title: matched.title, description: matched.description };
+  }
+  return { status: insufficient ? 'insufficient' : 'complete', answered, total: quiz.items.length, dimensions, result, evidence };
+}
+
+window.QuizCore={scoreQuiz};})();</script>
+  <script>/* Local-only experience. QuizCore is the sole scoring implementation. */
+(() => {
+  'use strict';
+  const DATA = window.QUIZ_DATA;
+  const app = document.getElementById('app');
+  const STORE_KEY = 'ai-quiz-designer.midnight.v1';
+  const FLAGS = [
+    ['overlap', '多个选项同样合适'], ['no_fit', '没有合适的选项'],
+    ['unclear', '题意不够清楚'], ['boring', '读起来有点无聊'], ['obvious', '容易猜到结果方向']
+  ];
+  const RATINGS = [
+    ['fun', '这一套有多有趣？', '不太有趣', '很有趣'],
+    ['choiceEase', '选出答案有多顺畅？', '经常卡住', '比较顺畅'],
+    ['resultFit', '结果能否对应你的回答？', '不太对应', '比较对应']
+  ];
+  const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const now = () => new Date().toISOString();
+  let state;
+  let signature;
+  let saveTimer;
+  let storageAvailable = true;
+  let storageMessage = '';
+  const quizById = new Map();
+
+  function announce(message) {
+    document.getElementById('announcement').textContent = message;
+  }
+  function storageNotice(message) {
+    storageMessage = message;
+    document.getElementById('storage-note').textContent = message;
+  }
+  function fingerprint(value) {
+    let hash = 2166136261;
+    for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+    return (hash >>> 0).toString(16);
+  }
+  function randomBit() {
+    try { return window.crypto.getRandomValues(new Uint8Array(1))[0] & 1; }
+    catch { return Math.random() < 0.5 ? 0 : 1; }
+  }
+  function sessionId() {
+    try { return window.crypto.randomUUID(); }
+    catch { return `local-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; }
+  }
+  function emptyResponse(quiz) {
+    return {
+      startedAt: null, completedAt: null, feedbackSubmittedAt: null,
+      answers: Object.fromEntries(quiz.items.map(item => [item.id, null])),
+      visited: Object.fromEntries(quiz.items.map(item => [item.id, false])),
+      itemTimes: {},
+      feedback: Object.fromEntries(quiz.items.map(item => [item.id, { reviewed: false, noIssues: false, flags: [], comment: '', updatedAt: null }])),
+      ratings: { fun: null, choiceEase: null, resultFit: null }, overallComment: ''
+    };
+  }
+  function freshState() {
+    const order = DATA.quizzes.map(quiz => quiz.id);
+    if (randomBit()) order.reverse();
+    return {
+      schemaVersion: '1.0', signature, sessionId: sessionId(), startedAt: now(), updatedAt: now(),
+      phase: 'intro', order, quizIndex: 0, itemIndex: 0, feedbackIndex: 0,
+      preference: null, responses: Object.fromEntries(DATA.quizzes.map(quiz => [quiz.id, emptyResponse(quiz)]))
+    };
+  }
+  function validStoredState(candidate) {
+    const isPlainObject = value => value !== null && typeof value === 'object' && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+    const isTimestamp = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
+    if (!candidate || candidate.signature !== signature || candidate.schemaVersion !== '1.0') return false;
+    if (!['intro', 'quiz', 'result', 'feedback', 'reveal'].includes(candidate.phase)) return false;
+    if (!Array.isArray(candidate.order) || candidate.order.length !== 2 || new Set(candidate.order).size !== 2 || !candidate.order.every(id => quizById.has(id))) return false;
+    if (![0, 1].includes(candidate.quizIndex) || !Number.isInteger(candidate.itemIndex) || !Number.isInteger(candidate.feedbackIndex)) return false;
+    if (candidate.itemIndex < 0 || candidate.itemIndex >= quizById.get(candidate.order[candidate.quizIndex]).items.length) return false;
+    if (candidate.feedbackIndex < 0 || candidate.feedbackIndex > quizById.get(candidate.order[candidate.quizIndex]).items.length) return false;
+    if (typeof candidate.sessionId !== 'string' || typeof candidate.startedAt !== 'string') return false;
+    if (![null, 'first', 'second', 'equal', 'unsure'].includes(candidate.preference)) return false;
+    for (const quiz of DATA.quizzes) {
+      const response = candidate.responses?.[quiz.id];
+      if (!response || typeof response.overallComment !== 'string' || response.overallComment.length > 3000 || !isPlainObject(response.itemTimes)) return false;
+      for (const [itemId, timing] of Object.entries(response.itemTimes)) {
+        if (!quiz.items.some(item => item.id === itemId) || !isPlainObject(timing) || !isTimestamp(timing.firstSeenAt)) return false;
+        if (timing.answeredAt !== null && !isTimestamp(timing.answeredAt)) return false;
+        if (timing.skippedAt !== null && !isTimestamp(timing.skippedAt)) return false;
+      }
+      for (const [key] of RATINGS) if (![null, 1, 2, 3, 4, 5].includes(response.ratings?.[key])) return false;
+      for (const item of quiz.items) {
+        const answer = response.answers?.[item.id];
+        if (answer !== null && !item.options.some(option => option.id === answer)) return false;
+        if (typeof response.visited?.[item.id] !== 'boolean') return false;
+        const feedback = response.feedback?.[item.id];
+        if (!feedback || typeof feedback.reviewed !== 'boolean' || typeof feedback.noIssues !== 'boolean' || typeof feedback.comment !== 'string' || feedback.comment.length > 3000) return false;
+        if (!Array.isArray(feedback.flags) || !feedback.flags.every(flag => FLAGS.some(([id]) => id === flag))) return false;
+        if (feedback.noIssues && feedback.flags.length > 0) return false;
+      }
+    }
+    if (candidate.quizIndex === 1 && !candidate.responses[candidate.order[0]].feedbackSubmittedAt) return false;
+    if (candidate.phase === 'reveal' && !candidate.order.every(id => candidate.responses[id].feedbackSubmittedAt)) return false;
+    return true;
+  }
+  function restore() {
+    try {
+      const stored = localStorage.getItem(STORE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (validStoredState(parsed)) {
+          if (parsed.phase !== 'intro') storageNotice('已恢复这台设备上保存的进度。');
+          return parsed;
+        }
+        storageNotice('保存的记录与当前测试版本不匹配，已开启新的体验。');
+      }
+    } catch {
+      storageAvailable = false;
+      storageNotice('浏览器未能读取本地记录。本次仍可完成；关闭页面前请导出反馈。');
+    }
+    return freshState();
+  }
+  function save(immediate = false) {
+    state.updatedAt = now();
+    clearTimeout(saveTimer);
+    const write = () => {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        if (!storageAvailable) { storageAvailable = true; storageNotice('本地保存已恢复。'); }
+        return true;
+      } catch {
+        storageAvailable = false;
+        storageNotice('本地保存不可用，记录仅保留在当前页面。关闭前请在完成页导出。');
+        return false;
+      }
+    };
+    if (immediate) return write();
+    saveTimer = setTimeout(write, 180);
+  }
+  function currentQuiz() { return quizById.get(state.order[state.quizIndex]); }
+  function currentResponse() { return state.responses[currentQuiz().id]; }
+  function ordinal(index = state.quizIndex) { return index === 0 ? '一' : '二'; }
+  function score(quiz) { return window.QuizCore.scoreQuiz(quiz, state.responses[quiz.id].answers, DATA.brief); }
+  function constellation() {
+    return `<svg class="constellation" viewBox="0 0 370 230" role="img" aria-label="连接灯塔、月亮与星星的夜游星图">
+      <ellipse cx="181" cy="117" rx="143" ry="78" fill="none" stroke="currentColor" stroke-opacity=".25" transform="rotate(-19 181 117)"/>
+      <ellipse cx="181" cy="117" rx="104" ry="107" fill="none" stroke="currentColor" stroke-opacity=".17" transform="rotate(37 181 117)"/>
+      <path d="M52 157 106 91 188 135 253 61 316 105" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6"/>
+      <g fill="#f6f1e5"><circle cx="52" cy="157" r="3"/><circle cx="106" cy="91" r="3"/><circle cx="188" cy="135" r="4"/><circle cx="316" cy="105" r="2"/><circle cx="75" cy="43" r="1"/><circle cx="294" cy="183" r="1.5"/><circle cx="227" cy="204" r="1"/></g>
+      <circle cx="188" cy="135" r="11" fill="none" stroke="#ff876e" stroke-opacity=".6"/>
+      <path d="m253 45 4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ff876e"/>
+      <path d="M100 75a18 18 0 1 1 18-27 15 15 0 0 0-18 27" fill="#c5cdbd"/>
+      <text x="38" y="185" font-size="8" fill="#b6c4cb">START HERE</text><text x="226" y="34" font-size="8" fill="#b6c4cb">SOMEWHERE NEW</text>
+      <text x="166" y="164" font-size="8" fill="#b6c4cb">YOU ARE HERE</text>
+    </svg>`;
+  }
+  function side(kind) {
+    if (kind === 'intro') return `<aside class="side-story"><span class="eyebrow">OPEN AFTER DARK / 00:01</span><h1 class="intro-title">今晚，<br>由你决定<br><em>往哪里走。</em></h1><p class="side-description">一家只在午夜营业的旅行社，<br>正在等它的新主理人。</p>${constellation()}<p class="side-detail">没有标准答案。<br>只有你此刻更想选择的那一种夜晚。</p></aside>`;
+    const quiz = currentQuiz();
+    const response = currentResponse();
+    const headlines = { quiz: '把这个夜晚，<br>交给<em>你的直觉。</em>', result: '每一个选择，<br>都留下<em>一点星光。</em>', feedback: '回望来时的路，<br>哪里<em>让你停了停？</em>' };
+    const descriptions = { quiz: '设想安全、时间和费用都已安排妥当。按题目中的情境，选出你此刻更倾向的做法。', result: '这是根据你这一次的选择写下的夜航名片。它描述倾向，不定义你。', feedback: '现在重新看看题目。难以选择也很有价值，你的感受会帮助我们理解这份测试。' };
+    const dots = quiz.items.map((item, index) => `<span class="step-dot ${state.phase === 'quiz' && index === state.itemIndex ? 'current' : response.visited[item.id] ? response.answers[item.id] === null ? 'skipped' : 'done' : ''}"></span>`).join('');
+    return `<aside class="side-story"><span class="eyebrow">NIGHT JOURNEY / 0${state.quizIndex + 1}</span><h1>${headlines[kind]}</h1><p class="side-description">${descriptions[kind]}</p><div class="step-dots" aria-hidden="true">${dots}</div><p class="side-meta">测试${ordinal()} · 共 ${quiz.items.length} 个选择${state.quizIndex === 1 ? ' · 最后一段旅程' : ''}</p>${constellation()}<div class="small-rule"></div><p class="side-detail">两套测试的顺序已随机安排。<br>完成全部体验与反馈后，再揭晓它们的来历。</p></aside>`;
+  }
+  function layout(kind, content) { return `<div class="layout ${kind === 'intro' ? 'intro-layout' : ''}">${side(kind)}${content}</div>`; }
+  function intro() {
+    return layout('intro', `<section class="panel intro-panel" aria-labelledby="intro-heading"><span class="eyebrow">你的夜航邀请函</span><h2 id="intro-heading" data-focus tabindex="-1">接管一家<br>午夜奇遇旅行社</h2><p class="intro-lede">从一张车票到一条小巷，做几个小决定，看看你会把旅人带向怎样的夜晚。</p><ol class="intro-list"><li><span class="step-number">01</span><div><strong>体验两套小测试</strong><p>每套 10 道题，顺序随机。先按直觉作答，再看到你的结果。</p></div></li><li><span class="step-number">02</span><div><strong>告诉我们哪里难选</strong><p>每套结束后，再看一遍题目，标记不清楚、不贴切或不够有趣的地方。</p></div></li><li><span class="step-number">03</span><div><strong>最后揭晓设计来源</strong><p>看看两种设计方式有什么不同，也可以把自己的反馈下载留存。</p></div></li></ol><button type="button" class="primary-button coral-button full-width" data-action="start">收下邀请，开始夜游 <span class="button-arrow" aria-hidden="true">↗</span></button><p class="privacy-note">不想回答可以跳过。页面可离线运行，答案不会自动上传；只在你选择导出时生成本地文件。这是娱乐体验，不作心理测量或诊断。</p></section>`);
+  }
+  function quizPage() {
+    const quiz = currentQuiz();
+    const item = quiz.items[state.itemIndex];
+    const response = currentResponse();
+    if (!response.itemTimes[item.id]) { response.itemTimes[item.id] = { firstSeenAt: now(), answeredAt: null, skippedAt: null }; save(); }
+    const selected = response.answers[item.id];
+    const answered = selected !== null;
+    return layout('quiz', `<section class="panel" aria-labelledby="question-heading"><div class="panel-topline"><span>测试${ordinal()} / 夜游进行中</span><span class="round-stamp">${String(state.itemIndex + 1).padStart(2, '0')} / ${quiz.items.length}</span></div><div class="progress-track" role="progressbar" aria-label="本套题目进度" aria-valuemin="0" aria-valuemax="${quiz.items.length}" aria-valuenow="${state.itemIndex + 1}"><div class="progress-fill" style="width:${(state.itemIndex + 1) / quiz.items.length * 100}%"></div></div><span class="question-label">CHOICE ${String(state.itemIndex + 1).padStart(2, '0')}</span><h2 class="question-heading" id="question-heading" data-focus tabindex="-1">${e(item.prompt)}</h2><p class="question-hint">选择最接近你想法的一项。</p><fieldset class="answer-list" aria-labelledby="question-heading"><legend class="sr-only">你的选择</legend>${item.options.map((option, index) => `<label class="answer-option ${selected === option.id ? 'is-selected' : ''}"><input type="radio" name="answer" value="${e(option.id)}" ${selected === option.id ? 'checked' : ''}><span class="answer-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span><span class="answer-text">${e(option.text)}</span><span class="answer-check" aria-hidden="true">${selected === option.id ? '✓' : ''}</span></label>`).join('')}</fieldset><div class="question-nav"><button type="button" class="secondary-button" data-action="back" ${state.itemIndex === 0 ? 'disabled' : ''}>上一题</button><button type="button" class="primary-button" id="next-button" data-action="next" ${answered ? '' : 'disabled'}>${state.itemIndex === quiz.items.length - 1 ? '看看我的结果' : '下一题'} <span class="button-arrow" aria-hidden="true">→</span></button></div><div class="skip-area"><button type="button" class="text-button" data-action="skip">这题无法选择 / 跳过</button><p class="question-state" id="question-state">${response.visited[item.id] && selected === null ? '这题已跳过，不会被当作中间选项计分。' : '不需要勉强自己选一个答案。'}</p></div></section>`);
+  }
+  function resultPage() {
+    const quiz = currentQuiz();
+    const result = score(quiz);
+    const dimensions = DATA.brief.dimensions.map(dimension => {
+      const value = result.dimensions[dimension.id];
+      const marker = value.score === null ? '' : `<span class="dimension-marker" style="left:${Math.max(0, Math.min(100, (value.score + 1) * 50))}%"></span>`;
+      return `<div class="dimension"><div class="dimension-title">${e(dimension.label)}<span>${value.answered} / ${value.total} 题已回答</span></div><div class="dimension-track" aria-hidden="true">${marker}</div><div class="dimension-labels"><span>${e(dimension.negative)}</span><span>${e(dimension.positive)}</span></div><span class="sr-only">${value.score === null ? '暂无可用回答' : value.direction < 0 ? `本次较偏向${e(dimension.negative)}` : value.direction > 0 ? `本次较偏向${e(dimension.positive)}` : '本次没有明显偏向'}</span></div>`;
+    }).join('');
+    return layout('result', `<section class="panel" aria-labelledby="result-heading"><div class="panel-topline"><span>测试${ordinal()} / 夜航名片</span><span class="round-stamp">已回答 ${result.answered} / ${result.total}</span></div><div class="result-icon" aria-hidden="true">${result.status === 'insufficient' ? '☾' : result.result.id === 'mixed' ? '✧' : '✳'}</div><p class="result-intro">你的第${ordinal()}张夜航名片</p><h2 class="result-title" id="result-heading" data-focus tabindex="-1">${e(result.result.title)}</h2><p class="result-description">${e(result.result.description)}</p><div class="dimension-list">${dimensions}</div><p class="result-note">${result.status === 'insufficient' ? '有些选择留白了，所以这次不勉强分配类型。你仍然可以继续反馈。' : '星图上的位置只概括本次回答，不是人格测量，也不是某种类型的概率。'} 跳过的题目没有计入倾向。</p><div class="result-actions"><button type="button" class="primary-button full-width" data-action="review">回看题目，留下感受 <span class="button-arrow" aria-hidden="true">→</span></button><button type="button" class="text-button" data-action="edit-answers">返回调整答案</button></div></section>`);
+  }
+  function reviewPage() {
+    const quiz = currentQuiz();
+    if (state.feedbackIndex === quiz.items.length) return ratingsPage();
+    const item = quiz.items[state.feedbackIndex];
+    const response = currentResponse();
+    const feedback = response.feedback[item.id];
+    const chosen = item.options.find(option => option.id === response.answers[item.id]);
+    const reviewedCount = quiz.items.filter(q => response.feedback[q.id].reviewed).length;
+    return layout('feedback', `<section class="panel" aria-labelledby="feedback-heading"><div class="panel-topline"><span>测试${ordinal()} / 第二遍回看</span><span class="round-stamp">${state.feedbackIndex + 1} / ${quiz.items.length}</span></div><h2 id="feedback-heading" data-focus tabindex="-1">这一题，选起来怎么样？</h2><p class="feedback-callout">请按自己的体验标记，可以多选。没有意见也可以跳过；未评价的题目会保留为未评价。</p><div class="recap-box"><h3>${e(item.prompt)}</h3><ul class="recap-options">${item.options.map((option, index) => `<li class="${chosen?.id === option.id ? 'chosen' : ''}"><span>${String.fromCharCode(65 + index)}</span><span>${e(option.text)}${chosen?.id === option.id ? ' ✓' : ''}</span></li>`).join('')}</ul><p class="recap-answer">${chosen ? '✓ 标记的是你刚才的选择' : '你刚才跳过了这一题'}</p></div><fieldset class="feedback-options"><legend>有什么值得改进？</legend><div class="flag-grid">${FLAGS.map(([id, label]) => `<label class="flag-option"><input type="checkbox" name="flag" value="${id}" ${feedback.flags.includes(id) ? 'checked' : ''}><span>${e(label)}</span></label>`).join('')}<label class="flag-option clear-flag"><input type="checkbox" name="no-issues" ${feedback.noIssues ? 'checked' : ''}><span>我没有遇到上述问题</span></label></div></fieldset><label class="field-label" for="item-comment">补充一句 <small>（可选）</small></label><textarea id="item-comment" maxlength="1500" placeholder="例如：A 和 C 都很像我；这里还缺少一种情况……">${e(feedback.comment)}</textarea><p class="review-state" id="review-state">${feedback.reviewed ? '已记录这题的标记' : feedback.comment.trim() ? '已记录补充文字；问题标记尚未评价' : '这题尚未评价'} · 本套 ${reviewedCount} 题已标记</p><div class="question-nav"><button type="button" class="secondary-button" data-action="review-back" ${state.feedbackIndex === 0 ? 'disabled' : ''}>上一题</button><button type="button" class="primary-button" data-action="review-next">${state.feedbackIndex === quiz.items.length - 1 ? '整体感受' : '下一题'} <span class="button-arrow" aria-hidden="true">→</span></button></div></section>`);
+  }
+  function ratingsPage() {
+    const response = currentResponse();
+    const quiz = currentQuiz();
+    const count = quiz.items.filter(item => response.feedback[item.id].reviewed).length;
+    return layout('feedback', `<section class="panel" aria-labelledby="ratings-heading"><span class="eyebrow">测试${ordinal()} / 最后一点感受</span><h2 id="ratings-heading" data-focus tabindex="-1">这一段夜游，<br>你愿意给几颗星？</h2><p class="rating-help">以下均为可选，没有默认评分。已为 ${count} / ${quiz.items.length} 道题留下问题标记。</p>${RATINGS.map(([id, label, low, high]) => `<fieldset class="rating-fieldset"><legend>${e(label)}</legend><div class="rating-scale">${[1, 2, 3, 4, 5].map(value => `<label class="rating-choice"><input type="radio" name="rating-${id}" value="${value}" ${response.ratings[id] === value ? 'checked' : ''} aria-label="${value} 分${value === 1 ? `，${e(low)}` : value === 5 ? `，${e(high)}` : ''}"><span>${value}</span></label>`).join('')}</div><div class="rating-endpoints"><span>${e(low)}</span><span>${e(high)}</span></div><button type="button" class="rating-clear" data-action="clear-rating" data-rating="${id}">清除这项评分</button></fieldset>`).join('')}<label class="field-label" for="overall-comment">还有什么想说的？ <small>（可选）</small></label><textarea id="overall-comment" maxlength="2000" placeholder="哪些情境让你有画面，哪些地方值得重新设计？">${e(response.overallComment)}</textarea><div class="question-nav"><button type="button" class="secondary-button" data-action="review-back">返回题目</button><button type="button" class="primary-button" data-action="submit-feedback">${state.quizIndex === 0 ? '保存并体验第二套' : '保存并揭晓来源'} <span class="button-arrow" aria-hidden="true">→</span></button></div><p class="privacy-note">这里只保存到本机，不会提交至服务器。留空的评分按未评价保存。</p></section>`);
+  }
+  function changeItemMarkup(value) {
+    if (typeof value === 'string') {
+      try {
+        const parsed = JSON.parse(value);
+        if (parsed && typeof parsed === 'object') return changeItemMarkup(parsed);
+      } catch { /* Older stage records may contain plain text. */ }
+      return `<p>${e(value)}</p>`;
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return '<p class="muted">这一阶段未提供可展示的题面。</p>';
+    const prompt = typeof value.prompt === 'string' ? value.prompt : typeof value.text === 'string' ? value.text : '';
+    const options = Array.isArray(value.options) ? value.options.map(option => typeof option === 'string' ? option : typeof option?.text === 'string' ? option.text : '').filter(Boolean) : [];
+    if (!prompt && !options.length) return '<p class="muted">这一阶段未提供可展示的题面。</p>';
+    return `${prompt ? `<p>${e(prompt)}</p>` : ''}${options.length ? `<ol class="change-options" type="A">${options.map(option => `<li>${e(option)}</li>`).join('')}</ol>` : ''}`;
+  }
+  function changesMarkup(quiz, changes) {
+    if (!Array.isArray(changes) || !changes.length) return '';
+    const grouped = new Map();
+    changes.forEach((change, index) => {
+      if (!change || typeof change !== 'object') return;
+      const key = typeof change.itemId === 'string' ? change.itemId : `change-${index}`;
+      const existing = grouped.get(key);
+      const reason = typeof change.reason === 'string' ? change.reason : '';
+      if (existing) {
+        existing.after = change.after;
+        if (reason && !existing.reasons.includes(reason)) existing.reasons.push(reason);
+      } else grouped.set(key, { itemId: change.itemId, before: change.before, after: change.after, reasons: reason ? [reason] : [] });
+    });
+    const entries = Array.from(grouped.values());
+    if (!entries.length) return '';
+    return `<details class="change-summary"><summary>查看具体修改（${entries.length}题）<span aria-hidden="true">＋</span></summary><p class="change-context">以下来自这套题实际保存的修订记录。修改理由是设计者的判断，效果仍需要真人反馈验证。</p>${entries.slice(0, 5).map((change, index) => {
+      const itemIndex = quiz.items.findIndex(item => item.id === change.itemId);
+      return `<article class="change-entry"><h3>${itemIndex >= 0 ? `第 ${itemIndex + 1} 题` : `修改 ${index + 1}`}</h3>${change.reasons.length ? `<p class="change-reason">${e(change.reasons.join('；'))}</p>` : '<p class="change-reason">这条记录未提供修改理由。</p>'}<section class="change-version"><h4>修改前</h4>${changeItemMarkup(change.before)}</section><section class="change-version revised"><h4>修改后</h4>${changeItemMarkup(change.after)}</section></article>`;
+    }).join('')}${entries.length > 5 ? '<p class="change-context">这里展示前 5 道题的修订，完整过程保留在项目记录中。</p>' : ''}</details>`;
+  }
+  function revealPage() {
+    const cards = state.order.map((id, index) => {
+      const quiz = quizById.get(id);
+      const response = state.responses[id];
+      const result = score(quiz);
+      const source = id.startsWith('baseline') ? DATA.reveal.baseline : DATA.reveal.pipeline;
+      const reviewed = quiz.items.filter(item => response.feedback[item.id].reviewed).length;
+      const flagged = quiz.items.filter(item => response.feedback[item.id].flags.length > 0).length;
+      return `<article class="panel comparison-card"><div class="panel-topline"><span>你体验的测试${ordinal(index)}</span><span class="round-stamp">${result.answered} / ${result.total} 已回答</span></div><h2>${e(source.label)}</h2><p class="source-description">${e(source.description)}</p><div class="comparison-result"><span>你的夜航名片</span><strong>${e(result.result.title)}</strong></div><div class="feedback-stats"><div class="feedback-stat"><strong>${reviewed}<small> / ${quiz.items.length}</small></strong><span>已标记的题目</span></div><div class="feedback-stat"><strong>${flagged}</strong><span>你标出了问题</span></div><div class="feedback-stat"><strong>${response.ratings.fun ?? '—'}<small>${response.ratings.fun === null ? '' : ' / 5'}</small></strong><span>你的趣味性评分</span></div></div><p class="stats-detail">未评价 ${quiz.items.length - reviewed} 题；“标出了问题”按题目计数，不代表这些题已被判定不合格。</p>${id.startsWith('pipeline') ? changesMarkup(quiz, source.changes) : ''}</article>`;
+    }).join('');
+    return `<section class="reveal-layout" aria-labelledby="reveal-heading"><div class="reveal-header"><span class="eyebrow">BEHIND THE JOURNEY / 设计揭晓</span><h1 id="reveal-heading" class="section-heading" data-focus tabindex="-1">同一间旅行社，<br>两种写题的方法。</h1><p>谢谢你走完两段夜游。现在可以看看它们的设计来源。你的感受会被如实保留，两套结果不同也不意味着某一套更准确。</p></div><div class="comparison-grid">${cards}</div><div class="reveal-bottom"><section class="preference-panel" aria-labelledby="preference-heading"><h2 id="preference-heading">回头看，你更喜欢哪一套？</h2><p>可选。此时已揭晓来源，这项偏好不属于盲评。</p><fieldset class="preference-options" aria-labelledby="preference-heading"><legend class="sr-only">你更喜欢的测试</legend>${[['first', '测试一'], ['second', '测试二'], ['equal', '差不多'], ['unsure', '还不确定']].map(([id, label]) => `<label class="flag-option"><input type="radio" name="preference" value="${id}" ${state.preference === id ? 'checked' : ''}><span>${label}</span></label>`).join('')}</fieldset><button type="button" class="quiet-button" data-action="clear-preference" style="margin-top:14px">清除偏好</button></section><section class="export-panel"><h2>把这次体验带走</h2><p>下载包含作答顺序、答案、评分与逐题反馈的 JSON 文件。它只记录你实际输入的内容，不补齐未填写的评价，也不会自动上传。</p><button type="button" class="primary-button coral-button" data-action="export">下载我的反馈 <span class="button-arrow" aria-hidden="true">↓</span></button><p id="export-status" class="export-status" role="status" aria-live="polite"></p></section></div><p class="reveal-fineprint">这两份示例均由 Codex 在本项目会话中创作；多阶段中的模拟答题属于合成压力测试。当前体验仅随机隐藏展示顺序，源代码中的来源仍可查看，因此不构成严格实验盲法。单次体验不能证明工作流优劣或心理测量效度。本页面不收集姓名、联系方式或设备标识；导出前请留意自行填写的文字中是否有个人信息。</p></section>`;
+  }
+  function render(focus = true) {
+    try {
+      app.innerHTML = state.phase === 'intro' ? intro() : state.phase === 'quiz' ? quizPage() : state.phase === 'result' ? resultPage() : state.phase === 'feedback' ? reviewPage() : revealPage();
+      if (focus) {
+        const heading = app.querySelector('[data-focus]');
+        heading?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    } catch (error) { showError(error); }
+  }
+  function showError(error) {
+    app.innerHTML = `<section class="panel error-panel"><span class="eyebrow">暂时没能展开星图</span><h1 data-focus tabindex="-1">测试数据无法正常读取</h1><p>页面没有继续猜测或生成结果。请使用项目构建后的完整 HTML 文件；如果刚更新过题库，也可以重新开始。</p><p>${e(error?.message || '未知错误')}</p></section>`;
+    app.querySelector('[data-focus]')?.focus();
+  }
+  function transition(phase) { state.phase = phase; save(true); render(); }
+  function advanceQuestion(skipped) {
+    const quiz = currentQuiz();
+    const item = quiz.items[state.itemIndex];
+    const response = currentResponse();
+    if (!skipped && response.answers[item.id] === null) return;
+    response.visited[item.id] = true;
+    if (skipped) {
+      response.answers[item.id] = null;
+      response.itemTimes[item.id].skippedAt = now();
+    }
+    if (state.itemIndex < quiz.items.length - 1) { state.itemIndex++; save(true); render(); }
+    else { response.completedAt = now(); transition('result'); }
+  }
+  function updateReviewState() {
+    const quiz = currentQuiz();
+    const response = currentResponse();
+    const feedback = response.feedback[quiz.items[state.feedbackIndex].id];
+    const count = quiz.items.filter(item => response.feedback[item.id].reviewed).length;
+    const node = document.getElementById('review-state');
+    if (node) node.textContent = `${feedback.reviewed ? '已记录这题的标记' : feedback.comment.trim() ? '已记录补充文字；问题标记尚未评价' : '这题尚未评价'} · 本套 ${count} 题已标记`;
+  }
+  function exportFeedback() {
+    if (state.phase !== 'reveal' || !state.order.every(id => state.responses[id].feedbackSubmittedAt)) return;
+    save(true);
+    const payload = {
+      schemaVersion: '1.0', format: 'ai-quiz-designer-feedback', exportedAt: now(),
+      dataOrigin: 'user-entered-local-session', identityVerified: false,
+      sessionId: state.sessionId, startedAt: state.startedAt, updatedAt: state.updatedAt,
+      briefId: DATA.brief.id, scoringVersion: DATA.brief.scoring.version,
+      datasetFingerprint: signature, provenance: DATA.provenance,
+      displayedOrder: state.order.map((id, index) => ({ quizId: id, displayPosition: index + 1, displayLabel: `测试${ordinal(index)}`, items: quizById.get(id).items.map(item => ({ itemId: item.id, itemVersion: item.version, optionIds: item.options.map(option => option.id) })) })),
+      quizzes: state.order.map((id, index) => {
+        const quiz = quizById.get(id);
+        const response = state.responses[id];
+        return { quizId: id, quizVersion: quiz.version, displayPosition: index + 1, startedAt: response.startedAt, completedAt: response.completedAt, feedbackSubmittedAt: response.feedbackSubmittedAt, answers: response.answers, visited: response.visited, itemTimes: response.itemTimes, questionFeedback: response.feedback, ratings: response.ratings, overallComment: response.overallComment, score: score(quiz) };
+      }),
+      preferenceAfterReveal: state.preference,
+      interpretation: { unreviewedIsNotNoIssue: true, nullRatingMeansUnanswered: true, sourceMasking: 'display-only-source-inspectable', strictBlindedStudy: false, syntheticRespondentData: false }
+    };
+    let url;
+    let link;
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      url = URL.createObjectURL(blob);
+      link = document.createElement('a');
+      link.href = url;
+      link.download = `midnight-feedback-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      app.querySelector('[data-action="export"]')?.focus({ preventScroll: true });
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      document.getElementById('export-status').textContent = '已生成下载文件，请在浏览器下载记录中查看。';
+    } catch {
+      link?.remove();
+      if (url) URL.revokeObjectURL(url);
+      document.getElementById('export-status').textContent = '浏览器未能下载文件。请允许此页面下载后再试，当前记录仍保留在页面中。';
+    }
+  }
+  function reset() {
+    clearTimeout(saveTimer);
+    let removed = false;
+    try { localStorage.removeItem(STORE_KEY); removed = true; }
+    catch { /* A successful write below can still replace the previous record. */ }
+    state = freshState();
+    storageNotice('');
+    const saved = save(true);
+    render();
+    if (saved) announce('已开启新的夜游，本机进度已重置并保存。');
+    else if (removed) announce('已开启新的夜游，旧的本机记录已清除；新进度暂时只能保留在当前页面。');
+    else {
+      const message = '已在当前页面开启新夜游，但无法清除或覆盖此前保存的记录。刷新页面可能恢复旧进度。';
+      storageNotice(message);
+      announce(message);
+    }
+  }
+  app.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button || button.disabled || !state) return;
+    const action = button.dataset.action;
+    if (action === 'start') { currentResponse().startedAt ??= now(); transition('quiz'); }
+    else if (action === 'back' && state.phase === 'quiz') { state.itemIndex = Math.max(0, state.itemIndex - 1); save(true); render(); }
+    else if (action === 'next' && state.phase === 'quiz') advanceQuestion(false);
+    else if (action === 'skip' && state.phase === 'quiz') advanceQuestion(true);
+    else if (action === 'review' && state.phase === 'result') { state.feedbackIndex = 0; transition('feedback'); }
+    else if (action === 'edit-answers' && state.phase === 'result') { state.itemIndex = 0; transition('quiz'); }
+    else if (action === 'review-back' && state.phase === 'feedback') { state.feedbackIndex = Math.max(0, state.feedbackIndex - 1); save(true); render(); }
+    else if (action === 'review-next' && state.phase === 'feedback') { state.feedbackIndex = Math.min(currentQuiz().items.length, state.feedbackIndex + 1); save(true); render(); }
+    else if (action === 'clear-rating' && state.phase === 'feedback') {
+      const key = button.dataset.rating;
+      if (!RATINGS.some(([id]) => id === key)) return;
+      currentResponse().ratings[key] = null;
+      app.querySelectorAll(`input[name="rating-${key}"]`).forEach(input => { input.checked = false; });
+      save(); announce('这项评分已清除，按未评价保存。');
+    }
+    else if (action === 'submit-feedback' && state.phase === 'feedback' && state.feedbackIndex === currentQuiz().items.length) {
+      currentResponse().feedbackSubmittedAt = now();
+      if (state.quizIndex === 0) { state.quizIndex = 1; state.itemIndex = 0; state.feedbackIndex = 0; currentResponse().startedAt = now(); transition('quiz'); }
+      else transition('reveal');
+    }
+    else if (action === 'clear-preference' && state.phase === 'reveal') { state.preference = null; app.querySelectorAll('input[name="preference"]').forEach(input => { input.checked = false; }); save(); announce('偏好已清除。'); }
+    else if (action === 'export') exportFeedback();
+  });
+  app.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) return;
+    if (input.name === 'answer' && state.phase === 'quiz') {
+      const item = currentQuiz().items[state.itemIndex];
+      if (!item.options.some(option => option.id === input.value)) return;
+      const response = currentResponse();
+      response.answers[item.id] = input.value;
+      response.visited[item.id] = true;
+      response.itemTimes[item.id].answeredAt = now();
+      app.querySelectorAll('.answer-option').forEach(label => {
+        const checked = label.querySelector('input').checked;
+        label.classList.toggle('is-selected', checked);
+        label.querySelector('.answer-check').textContent = checked ? '✓' : '';
+      });
+      document.getElementById('next-button').disabled = false;
+      document.getElementById('question-state').textContent = '选择已记录，可以继续，也可以换一个答案。';
+      save();
+    } else if ((input.name === 'flag' || input.name === 'no-issues') && state.phase === 'feedback') {
+      const item = currentQuiz().items[state.feedbackIndex];
+      if (!item) return;
+      const feedback = currentResponse().feedback[item.id];
+      if (input.name === 'no-issues') {
+        feedback.noIssues = input.checked;
+        if (input.checked) { feedback.flags = []; app.querySelectorAll('input[name="flag"]').forEach(node => { node.checked = false; }); }
+      } else {
+        feedback.flags = Array.from(app.querySelectorAll('input[name="flag"]:checked')).map(node => node.value);
+        if (feedback.flags.length) { feedback.noIssues = false; app.querySelector('input[name="no-issues"]').checked = false; }
+      }
+      feedback.reviewed = feedback.noIssues || feedback.flags.length > 0;
+      feedback.updatedAt = now(); updateReviewState(); save();
+    } else if (input.name.startsWith('rating-') && state.phase === 'feedback') {
+      const key = input.name.slice(7);
+      if (RATINGS.some(([id]) => id === key) && [1, 2, 3, 4, 5].includes(Number(input.value))) { currentResponse().ratings[key] = Number(input.value); save(); }
+    } else if (input.name === 'preference' && state.phase === 'reveal' && ['first', 'second', 'equal', 'unsure'].includes(input.value)) { state.preference = input.value; save(); }
+  });
+  app.addEventListener('input', event => {
+    if (!(event.target instanceof HTMLTextAreaElement) || state.phase !== 'feedback') return;
+    if (event.target.id === 'item-comment') {
+      const item = currentQuiz().items[state.feedbackIndex];
+      if (!item) return;
+      const feedback = currentResponse().feedback[item.id];
+      feedback.comment = event.target.value.slice(0, 1500); feedback.updatedAt = now(); updateReviewState(); save();
+    } else if (event.target.id === 'overall-comment') { currentResponse().overallComment = event.target.value.slice(0, 2000); save(); }
+  });
+  document.getElementById('brand-link').addEventListener('click', event => { event.preventDefault(); app.querySelector('[data-focus]')?.focus(); });
+  const dialog = document.getElementById('reset-dialog');
+  document.getElementById('reset-button').addEventListener('click', () => {
+    if (!state) { window.location.reload(); return; }
+    dialog.returnValue = 'cancel';
+    try { dialog.showModal(); }
+    catch { if (window.confirm('清除本次答案与反馈，重新随机开始？')) reset(); }
+  });
+  dialog.addEventListener('close', () => { if (dialog.returnValue === 'reset') reset(); });
+  window.addEventListener('pagehide', () => { if (state) save(true); });
+  try {
+    if (!DATA?.brief || !Array.isArray(DATA.quizzes) || DATA.quizzes.length !== 2 || typeof window.QuizCore?.scoreQuiz !== 'function') throw new Error('缺少完整题库或评分模块。');
+    DATA.quizzes.forEach(quiz => { if (!quiz.id || !Array.isArray(quiz.items) || !quiz.items.length) throw new Error('题库结构不完整。'); quizById.set(quiz.id, quiz); });
+    if (quizById.size !== 2 || !DATA.reveal?.baseline || !DATA.reveal?.pipeline) throw new Error('缺少两份可比较的测试或来源说明。');
+    signature = fingerprint(JSON.stringify({ brief: DATA.brief, quizzes: DATA.quizzes }));
+    state = restore();
+    render(false);
+    save(true);
+  } catch (error) { showError(error); }
+})();
+</script>
+</body>
+</html>

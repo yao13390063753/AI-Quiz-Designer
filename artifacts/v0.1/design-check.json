@@ -1,0 +1,211 @@
+{
+  "version": "0.1.0",
+  "kind": "deterministic-design-check",
+  "note": "All counts enumerate legal fully answered paths; these are software properties, not real response frequencies or evidence of psychometric discrimination.",
+  "apiCalls": 0,
+  "humanParticipants": 0,
+  "quizzes": [
+    {
+      "id": "baseline-v1",
+      "itemCount": 10,
+      "types": {
+        "scenario": 4,
+        "tradeoff": 4,
+        "degree": 2
+      },
+      "optionCounts": [
+        4,
+        4,
+        2,
+        2,
+        5,
+        5,
+        4,
+        4,
+        2,
+        2
+      ],
+      "dimensions": {
+        "novelty": {
+          "itemCount": 5,
+          "possibleNormalizedScores": [
+            -1,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1
+          ],
+          "pathBuckets": {
+            "0": 152,
+            "1": 84,
+            "-1": 84
+          }
+        },
+        "structure": {
+          "itemCount": 5,
+          "possibleNormalizedScores": [
+            -1,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1
+          ],
+          "pathBuckets": {
+            "0": 152,
+            "1": 84,
+            "-1": 84
+          }
+        }
+      },
+      "totalPaths": 102400,
+      "resultPaths": {
+        "familiar_planned": 7056,
+        "familiar_spontaneous": 7056,
+        "novel_planned": 7056,
+        "novel_spontaneous": 7056,
+        "mixed": 74176
+      },
+      "allFourResultsReachable": true
+    },
+    {
+      "id": "pipeline-v2",
+      "itemCount": 10,
+      "types": {
+        "scenario": 4,
+        "tradeoff": 4,
+        "degree": 2
+      },
+      "optionCounts": [
+        3,
+        3,
+        3,
+        3,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+      ],
+      "dimensions": {
+        "novelty": {
+          "itemCount": 5,
+          "possibleNormalizedScores": [
+            -1,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1
+          ],
+          "pathBuckets": {
+            "0": 134,
+            "1": 68,
+            "-1": 68
+          }
+        },
+        "structure": {
+          "itemCount": 5,
+          "possibleNormalizedScores": [
+            -1,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1
+          ],
+          "pathBuckets": {
+            "0": 102,
+            "1": 57,
+            "-1": 57
+          }
+        }
+      },
+      "totalPaths": 58320,
+      "resultPaths": {
+        "familiar_planned": 3876,
+        "familiar_spontaneous": 3876,
+        "novel_planned": 3876,
+        "novel_spontaneous": 3876,
+        "mixed": 42816
+      },
+      "allFourResultsReachable": true
+    }
+  ],
+  "revisionCount": 5,
+  "revisedItemIds": [
+    "q3",
+    "q4",
+    "q5",
+    "q7",
+    "q10"
+  ],
+  "knownLimits": [
+    "One topic and one sample per flow; no causal quality comparison.",
+    "Codex critiques and synthetic respondents share authoring context.",
+    "Weights and neutral band are design conventions, not calibrated parameters.",
+    "Potential score separation does not establish discrimination in real users."
+  ]
+}

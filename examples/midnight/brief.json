@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "id": "midnight-agency-v1",
+  "title": "如果你接管一家午夜奇遇旅行社",
+  "subtitle": "十个小决定，看看你会把旅人带向怎样的夜晚。",
+  "audience": "能阅读简体中文的成年人；低风险、纯虚构的娱乐情境",
+  "purpose": "探索本次选择的熟悉/新奇偏好与预先安排/现场决定倾向，不测量真实人格或能力",
+  "itemCount": 10,
+  "dimensions": [
+    {"id":"novelty","label":"路线偏好","negative":"熟悉与重访","positive":"新奇与探索"},
+    {"id":"structure","label":"安排方式","negative":"现场决定","positive":"提前安排"}
+  ],
+  "slots": [
+    {"id":"q1","type":"scenario","dimension":"novelty"},
+    {"id":"q2","type":"scenario","dimension":"structure"},
+    {"id":"q3","type":"tradeoff","dimension":"novelty"},
+    {"id":"q4","type":"tradeoff","dimension":"structure"},
+    {"id":"q5","type":"degree","dimension":"novelty"},
+    {"id":"q6","type":"degree","dimension":"structure"},
+    {"id":"q7","type":"scenario","dimension":"novelty"},
+    {"id":"q8","type":"scenario","dimension":"structure"},
+    {"id":"q9","type":"tradeoff","dimension":"novelty"},
+    {"id":"q10","type":"tradeoff","dimension":"structure"}
+  ],
+  "requirements": [
+    "两组遵守相同槽位、评分契约和质量要求；不要求同一套题干或措辞。",
+    "共4题情境选择、4题强制取舍、2题程度选择。情境/程度题3至5个实质选项，强制取舍允许2个实质选项；不要把所有题改为四档量表。",
+    "情境题表达一个明确任务；取舍题要有真实互斥的时间或资源限制，且两侧同等值得尊重。",
+    "每个选项只给该题主维度加分；整数权重在-2到2之间，含义与方向可说明。至少涵盖正负两侧。",
+    "避免道德高低、能力优劣、收入条件或真实风险混入偏好。场景中的安全、费用与可用时间应尽量等价。",
+    "每题提供独立的无法选择/跳过出口，不计分、不当作零分。至少3种具体场景，避免同义反复。",
+    "趣味来自午夜旅行社的具体情境和选择，不来自无法解释的颜色到人格映射。",
+    "字数建议：题干不超过140字，选项不超过50字。"
+  ],
+  "scoring": {
+    "version":"midnight-score-v1",
+    "weightMin":-2,
+    "weightMax":2,
+    "minAnsweredPerDimension":3,
+    "neutralBand":0.2,
+    "normalization":"mean answered weight / 2",
+    "missing":"exclude; no result classification if either dimension has fewer than 3 answers",
+    "ties":"abs(normalized score) <= 0.2 yields mixed; show neighboring tendencies",
+    "results": [
+      {"id":"familiar_planned","title":"灯塔守望员","novelty":-1,"structure":1,"description":"你这次更愿意重访有温度的地方，也倾向提前把行程照顾妥当。你的旅行社像一盏准时亮起的灯。"},
+      {"id":"familiar_spontaneous","title":"月巷漫游者","novelty":-1,"structure":-1,"description":"你这次偏爱熟悉的街巷，同时愿意把节奏交给当下。目的地可以是老地方，今晚的走法仍然自由。"},
+      {"id":"novel_planned","title":"星图策展人","novelty":1,"structure":1,"description":"你这次喜欢未见过的风景，也愿意先画出一张路线图。把新鲜体验整理成可抵达的旅程，是这份选择的共同线索。"},
+      {"id":"novel_spontaneous","title":"流星拾荒者","novelty":1,"structure":-1,"description":"你这次倾向陌生的风景，也愿意边走边决定。你的旅行社常在计划之外，拾到一枚值得收藏的夜晚。"}
+    ]
+  }
+}

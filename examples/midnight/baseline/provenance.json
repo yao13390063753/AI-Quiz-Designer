@@ -1,0 +1,13 @@
+{
+  "executionMode":"codex-authored",
+  "flow":"baseline",
+  "createdDate":"2026-12-01",
+  "author":"Codex main agent in the interactive development session",
+  "modelId":"not exposed as a verifiable API model identifier",
+  "externalApiCalls":0,
+  "apiCost":null,
+  "source":"A single direct authoring pass with the shared brief and quality requirements; saved before seeing the pipeline output.",
+  "promptSummary":"Read examples/midnight/brief.json and work/v01-contract.md; directly generate a complete 10-item Chinese quiz obeying the shared item-type slots, scoring contract, audience and quality requirements. Do not deliberately weaken baseline. Return the declared quiz JSON structure.",
+  "semanticRevisionRounds":0,
+  "limitations":["This is a real Codex-authored sample, not a recorded third-party API response.","The precise token usage, sampling parameters and per-sample cost are unavailable; do not report them as zero cost.","The authoring agent knows the project purpose. This is a development demonstration, not a blinded randomized generation experiment.","Rationales identify intended mappings and uncertainties; they are not an extra audit or evidence of validity."]
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Preserve exact recorded bytes so provenance SHA-256 remains valid after clone.
+examples/** -text whitespace=cr-at-eol
+artifacts/** -text whitespace=cr-at-eol
+dist/index.html -text whitespace=cr-at-eol

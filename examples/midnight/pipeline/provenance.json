@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "flow": "pipeline",
+  "executionMode": "codex-authored",
+  "provider": "Codex current session",
+  "authoredOn": "2026-12-01",
+  "userTimezone": "Asia/Shanghai",
+  "exactModelId": null,
+  "modelPrecision": "当前会话未提供可核查的精确部署模型 ID；不虚构 API 模型名或版本。",
+  "externalApiCalls": 0,
+  "externalModelSampling": false,
+  "statisticallyIndependent": false,
+  "generation": "当前 Codex 会话按阶段实际编写内容，逐阶段落盘；不是回放时新生成，也不是第三方 API 自动实验。",
+  "stageOrder": [
+    "01-blueprint.json",
+    "02-items.json",
+    "03-item-audit.json",
+    "04-simulation.json",
+    "05-global-audit.json",
+    "06-revision.json",
+    "07-final-audit.json"
+  ],
+  "sourceBrief": {
+    "path": "../brief.json",
+    "sha256": "1c34b1122bedd005107ed4d68daf2ec6ddfafa3adeeeef2e6dcb48c64d2708e3"
+  },
+  "artifacts": [
+    {
+      "file": "01-blueprint.json",
+      "sha256": "af90df723e378a7b01551967c31c0d394d9bb702525ce71b12ba1b9229fe8bff"
+    },
+    {
+      "file": "02-items.json",
+      "sha256": "273de05bbe5343e386a082cf183fec96da610c48572681e80bc490d3a2bbe329"
+    },
+    {
+      "file": "03-item-audit.json",
+      "sha256": "4c0541ebe1b202909be9161236d485eb659360c03071ec79917b393049ff8858"
+    },
+    {
+      "file": "04-simulation.json",
+      "sha256": "4bef6b57659cd64fcfd7bce7a51ba789879d7bc76a211819bf1abc83980aef00"
+    },
+    {
+      "file": "05-global-audit.json",
+      "sha256": "a35929c26b0d151593626d8a17628f39e7e72f81ac495a79ef48ebe50e54c4e9"
+    },
+    {
+      "file": "06-revision.json",
+      "sha256": "e5e83bbbf25dcdda0bee2de7a196eb7d95638713241c838b70cae3a627700a5c"
+    },
+    {
+      "file": "07-final-audit.json",
+      "sha256": "424cf6de67fb41cdca3dd75eeada6050d9a4d4df8518275ef1dbf44f335d2ca8"
+    },
+    {
+      "file": "prompt-summaries.json",
+      "sha256": "9fd21487cd4f05965231e076eaddbfc19e657afd5b10f0c21b2e9e34dbfccab8"
+    },
+    {
+      "file": "verify-content.mjs",
+      "sha256": "73a0a2dbbf2048c9dfd70c861218ee003367c7618b179a3bc76e1abe0d20daeb"
+    },
+    {
+      "file": "verification-log.json",
+      "sha256": "4dd4653cfbf9cceb1048e5e733336f0ba89058e66a4d54937fb5d39433c682cb"
+    }
+  ],
+  "separation": {
+    "baselineFilesRead": false,
+    "sharedInputs": "仅共享 brief 与实现契约；未读取或借用 baseline 题目。",
+    "auditIndependence": "审计、模拟、修订由同一会话完成，互相可见；不是独立评委或独立盲采样。"
+  },
+  "syntheticResponses": {
+    "scenarios": 8,
+    "itemResponses": 80,
+    "humanParticipants": 0,
+    "interpretation": "针对预设边界条件的合成压力场景，不代表人口样本。"
+  },
+  "revision": {
+    "initialQuizId": "pipeline-v1",
+    "finalQuizId": "pipeline-v2",
+    "changedItems": [
+      "q3",
+      "q4",
+      "q5",
+      "q7",
+      "q10"
+    ],
+    "initialPreserved": true
+  },
+  "runtimeEvidence": {
+    "jsonAndSchemaCheckedWith": "Node and repository engine/scoring.js",
+    "enumeratedCompleteAnswerPaths": 58320,
+    "allFourResultsReachable": true,
+    "mixedReachable": true,
+    "reproductionScript": "verify-content.mjs",
+    "executionLog": "verification-log.json"
+  },
+  "usage": {
+    "tokens": null,
+    "cost": null,
+    "reason": "当前会话没有可核查的逐阶段 token 和实际账单数据。"
+  },
+  "risks": [
+    "SHA-256 固定的是当前文件内容，不是签名或独立生成来源证明。",
+    "权重和改写仍可能有偏差。"
+  ],
+  "limitations": [
+    "没有真人研究、独立盲评或相对 baseline 的统计比较。",
+    "最终版本没有重新进行独立合成采样。",
+    "结构验证与结果可达性不能证明娱乐体验、效度或质量改进。"
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.0",
+  "id": "baseline-v1",
+  "title": "如果你接管一家午夜奇遇旅行社",
+  "subtitle": "十个小决定，看看你会把旅人带向怎样的夜晚。",
+  "version": 1,
+  "items": [
+    {
+      "id": "q1",
+      "version": 1,
+      "type": "scenario",
+      "dimension": "novelty",
+      "prompt": "今晚旅行社只开一条路线。四条路线都安全、同价、耗时相同，你最想把哪一条挂到门口？",
+      "options": [
+        {
+          "id": "a",
+          "text": "再走一次熟悉的月光街，拜访老店主",
+          "weights": {
+            "novelty": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "走熟悉的月光街，顺路看看新开的橱窗",
+          "weights": {
+            "novelty": -1
+          }
+        },
+        {
+          "id": "c",
+          "text": "去没走过的雾港，但先找一家熟悉的连锁小店",
+          "weights": {
+            "novelty": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "去从未开放过的星屑车站，看看那里是什么样",
+          "weights": {
+            "novelty": 2
+          }
+        }
+      ],
+      "rationale": "在安全、费用、时间相同的虚构路线之间观察熟悉与新奇偏好。"
+    },
+    {
+      "id": "q2",
+      "version": 1,
+      "type": "scenario",
+      "dimension": "structure",
+      "prompt": "你要带一位随和的旅人游览三处夜景，先后顺序都可行。出门前，你更愿意怎样准备？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先定好三站顺序和每站停留时间",
+          "weights": {
+            "structure": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "定好三站顺序，停多久到现场再看",
+          "weights": {
+            "structure": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "只定第一站，剩下两站随心安排",
+          "weights": {
+            "structure": -1
+          }
+        },
+        {
+          "id": "d",
+          "text": "三站先放进口袋，出门后再决定先去哪",
+          "weights": {
+            "structure": -2
+          }
+        }
+      ],
+      "rationale": "比较安排发生在出门前还是现场，不将准备程度等同责任心。"
+    },
+    {
+      "id": "q3",
+      "version": 1,
+      "type": "tradeoff",
+      "dimension": "novelty",
+      "prompt": "午夜电台同时播出两档节目，你今晚只能收听其中一档，之后也没有回放。你更想选哪一个？",
+      "options": [
+        {
+          "id": "a",
+          "text": "最喜欢的说书人，重讲那则听过仍会笑的故事",
+          "weights": {
+            "novelty": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "从没听过的说书人，讲一个主题正合心意的新故事",
+          "weights": {
+            "novelty": 2
+          }
+        }
+      ],
+      "rationale": "用不可兼听的约束呈现重访与尝新的取舍；熟人喜爱程度可能影响选择，需试答。"
+    },
+    {
+      "id": "q4",
+      "version": 1,
+      "type": "tradeoff",
+      "dimension": "structure",
+      "prompt": "旅行社只能采用一种订票方式。两种票同价，都会保证今晚有座，你愿意选择哪种规则？",
+      "options": [
+        {
+          "id": "a",
+          "text": "现在选定班次，今晚按这个时间出发",
+          "weights": {
+            "structure": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "到车站再选班次，让出发时间跟着心情走",
+          "weights": {
+            "structure": -2
+          }
+        }
+      ],
+      "rationale": "在座位与价格等价下比较提前承诺和保留当下选择。"
+    },
+    {
+      "id": "q5",
+      "version": 1,
+      "type": "degree",
+      "dimension": "novelty",
+      "prompt": "假设花费、排队和安全状况相同，听到“今晚的终点是一个你从没去过的地方”，你有多想去看看？",
+      "options": [
+        {
+          "id": "a",
+          "text": "完全不想，还是更想回熟悉的地方",
+          "weights": {
+            "novelty": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "不太想，除非没有熟悉的路线",
+          "weights": {
+            "novelty": -1
+          }
+        },
+        {
+          "id": "c",
+          "text": "都可以，没有明显偏好",
+          "weights": {
+            "novelty": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "挺想，愿意把它放在优先考虑的位置",
+          "weights": {
+            "novelty": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "非常想，这正是今晚最吸引我的部分",
+          "weights": {
+            "novelty": 2
+          }
+        }
+      ],
+      "rationale": "一个明确程度任务，提供中点；只测新地点吸引力。"
+    },
+    {
+      "id": "q6",
+      "version": 1,
+      "type": "degree",
+      "dimension": "structure",
+      "prompt": "明晚有两小时完全由你安排的夜游。知道出发前行程已经排好，会让你觉得多自在？",
+      "options": [
+        {
+          "id": "a",
+          "text": "很不自在，我更喜欢到了现场再决定",
+          "weights": {
+            "structure": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "有些不自在，想多留一点临时决定的空间",
+          "weights": {
+            "structure": -1
+          }
+        },
+        {
+          "id": "c",
+          "text": "没有明显差别",
+          "weights": {
+            "structure": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "比较自在，心里有安排会轻松些",
+          "weights": {
+            "structure": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "非常自在，按事先安排出发正合我意",
+          "weights": {
+            "structure": 2
+          }
+        }
+      ],
+      "rationale": "通过安排完毕后的舒适感观察结构偏好，不推断焦虑或能力。"
+    },
+    {
+      "id": "q7",
+      "version": 1,
+      "type": "scenario",
+      "dimension": "novelty",
+      "prompt": "午夜小馆的四份点心都符合你的口味禁忌，分量和价格一样。你更想把哪份放进旅行社的夜宵盒？",
+      "options": [
+        {
+          "id": "a",
+          "text": "每次来都点、一直喜欢的招牌点心",
+          "weights": {
+            "novelty": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "招牌点心的新形状，味道和以前相同",
+          "weights": {
+            "novelty": -1
+          }
+        },
+        {
+          "id": "c",
+          "text": "熟悉食材的新组合，还没尝过这种搭配",
+          "weights": {
+            "novelty": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "从未吃过的当地特色，听介绍很合口味",
+          "weights": {
+            "novelty": 2
+          }
+        }
+      ],
+      "rationale": "用低风险夜宵情境观察熟悉程度，但食物偏好未必迁移到路线偏好。"
+    },
+    {
+      "id": "q8",
+      "version": 1,
+      "type": "scenario",
+      "dimension": "structure",
+      "prompt": "你有四张景点卡，每一处都能随时进入，也不用预约。带旅人出门时，你想怎样用这些卡？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按排好的顺序装订，照着走",
+          "weights": {
+            "structure": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "先排出顺序，遇到想停留的地方再调整",
+          "weights": {
+            "structure": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "只挑一张开场，下一张到现场再选",
+          "weights": {
+            "structure": -1
+          }
+        },
+        {
+          "id": "d",
+          "text": "全部带着，每到一个路口再决定去哪",
+          "weights": {
+            "structure": -2
+          }
+        }
+      ],
+      "rationale": "用景点卡具象化规划选择；与q2相似，重复程度需后续评价。"
+    },
+    {
+      "id": "q9",
+      "version": 1,
+      "type": "tradeoff",
+      "dimension": "novelty",
+      "prompt": "你只有一枚通行币，两场夜间展览今晚结束，无法兼顾。介绍听起来同样有趣，你愿意把币投向哪里？",
+      "options": [
+        {
+          "id": "a",
+          "text": "最喜欢的星空展再访场，这次可以慢慢重看",
+          "weights": {
+            "novelty": -2
+          }
+        },
+        {
+          "id": "b",
+          "text": "第一次遇见的潮汐展，看看全新的作品",
+          "weights": {
+            "novelty": 2
+          }
+        }
+      ],
+      "rationale": "在一次机会约束下比较重访喜爱体验与未知新体验，明确无法兼顾。"
+    },
+    {
+      "id": "q10",
+      "version": 1,
+      "type": "tradeoff",
+      "dimension": "structure",
+      "prompt": "旅人交给你今晚的最后一小时，两种玩法都受欢迎、都能按时结束。旅行社今晚只能发行一种路线卡，你选哪张？",
+      "options": [
+        {
+          "id": "a",
+          "text": "定程卡：出发前把这一小时的去处全部写定",
+          "weights": {
+            "structure": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "留白卡：边走边商量下一站，直到结束",
+          "weights": {
+            "structure": -2
+          }
+        }
+      ],
+      "rationale": "以固定卡片规则让两种安排方式成为真实取舍；仍需检查是否过于容易猜测映射。"
+    }
+  ]
+}

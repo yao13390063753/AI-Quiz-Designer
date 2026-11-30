@@ -1,0 +1,29 @@
+{
+  "stage": "01-blueprint",
+  "version": 1,
+  "briefId": "midnight-agency-v1",
+  "executionMode": "codex-authored",
+  "evidence": ["依据共享 brief 的十个固定槽位和评分契约设计；未查看 baseline。", "这是本会话先行写出的蓝图，尚未生成题项或开展审计。"],
+  "intent": "让答题者担任虚构午夜旅行社的值班设计师，在等价且低风险的选项之间作偏好选择。",
+  "sharedAssumptions": ["各方案安全、费用、可用时间与执行难度相当。", "旅客接受任何列出的方案；不要求为他人猜测偏好。", "只解释本次虚构选择，不推断真实人格、能力或责任心。", "独立跳过入口由界面提供；跳过不计分。"],
+  "dimensions": [
+    {"id":"novelty","negative":"重访已熟悉的体验","positive":"接触尚未经历的体验","excluded":["危险偏好","高价消费","社交能力","事前规划"]},
+    {"id":"structure","negative":"保留决定到现场","positive":"在出发前确定安排","excluded":["可靠性","照顾他人的程度","执行能力","体验新旧"]}
+  ],
+  "slots": [
+    {"id":"q1","type":"scenario","dimension":"novelty","scene":"午夜地图柜","task":"挑选今晚沿途风景","risk":"新路线可能被读成更危险"},
+    {"id":"q2","type":"scenario","dimension":"structure","scene":"发车告示牌","task":"确定行程细节何时发布","risk":"规划程度可能与旅客需要混淆"},
+    {"id":"q3","type":"tradeoff","dimension":"novelty","scene":"月光摆渡站","task":"分配仅有的两张游览券","risk":"混合方案可能成为不思考的默认项"},
+    {"id":"q4","type":"tradeoff","dimension":"structure","scene":"站点调度室","task":"分配两枚提前锁定或保留现场决定的调度币","risk":"提前预约可能被理解为更有保障"},
+    {"id":"q5","type":"degree","dimension":"novelty","scene":"车厢明信片墙","task":"决定十张风景卡中陌生风景的数量","risk":"精确比例是约定刻度，不是实际等距心理量"},
+    {"id":"q6","type":"degree","dimension":"structure","scene":"发车前路线便签","task":"选择出发前确定五个停靠点次序的程度","risk":"不同细致程度可能暗示责任心"},
+    {"id":"q7","type":"scenario","dimension":"novelty","scene":"夜航车厢电台","task":"选择同样喜欢的声音主题的熟悉程度","risk":"新旧可能混入音质或风格偏好"},
+    {"id":"q8","type":"scenario","dimension":"structure","scene":"云台休息站","task":"决定三项熟悉活动的顺序何时确定","risk":"要避免与选择新活动混淆"},
+    {"id":"q9","type":"tradeoff","dimension":"novelty","scene":"一夜故事剧场","task":"用唯一一张演出票选一段故事","risk":"不同故事的质量不可比"},
+    {"id":"q10","type":"tradeoff","dimension":"structure","scene":"闭店纪念仪式","task":"在只可携带一张主持卡的约束下选安排方式","risk":"卡片详细程度可能被当成帮助记忆的能力题"}
+  ],
+  "scoringContract": {"weights":"整数 -2 到 2；每题仅作用于主维度","directions":"每题至少出现一个负权重和一个正权重","aggregation":"每维已答权重均值除以 2","minimumAnsweredPerDimension":3,"neutralBand":0.2,"missing":"剔除；不得以零分替代","results":"沿用 brief 的四种娱乐结果及 mixed/insufficient 状态"},
+  "plannedChecks": ["题干与选项的主维度一致", "真实的资源或时间取舍", "选项覆盖与可同时适合的情形", "反例与不适用场景", "十题的情境多样性", "版本化修改和最终结构校验"],
+  "risks": ["新奇偏好题难以完全隐去计分方向。", "共同等价假设可能被读者忽略。", "自我审计和合成场景共用当前模型，误差不独立。"],
+  "limitations": ["蓝图由 Codex 根据 brief 提出，未进行真人需求访谈。", "权重是设计约定，未经数据估计或心理测量验证。"]
+}

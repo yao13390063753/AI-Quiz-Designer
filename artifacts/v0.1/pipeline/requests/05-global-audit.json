@@ -1,0 +1,1553 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "c63aef8f-dd1b-4f17-920c-1f972854cf9c",
+  "flow": "pipeline",
+  "stage": "05-global-audit.json",
+  "brief": {
+    "schemaVersion": "1.0",
+    "id": "midnight-agency-v1",
+    "title": "如果你接管一家午夜奇遇旅行社",
+    "subtitle": "十个小决定，看看你会把旅人带向怎样的夜晚。",
+    "audience": "能阅读简体中文的成年人；低风险、纯虚构的娱乐情境",
+    "purpose": "探索本次选择的熟悉/新奇偏好与预先安排/现场决定倾向，不测量真实人格或能力",
+    "itemCount": 10,
+    "dimensions": [
+      {
+        "id": "novelty",
+        "label": "路线偏好",
+        "negative": "熟悉与重访",
+        "positive": "新奇与探索"
+      },
+      {
+        "id": "structure",
+        "label": "安排方式",
+        "negative": "现场决定",
+        "positive": "提前安排"
+      }
+    ],
+    "slots": [
+      {
+        "id": "q1",
+        "type": "scenario",
+        "dimension": "novelty"
+      },
+      {
+        "id": "q2",
+        "type": "scenario",
+        "dimension": "structure"
+      },
+      {
+        "id": "q3",
+        "type": "tradeoff",
+        "dimension": "novelty"
+      },
+      {
+        "id": "q4",
+        "type": "tradeoff",
+        "dimension": "structure"
+      },
+      {
+        "id": "q5",
+        "type": "degree",
+        "dimension": "novelty"
+      },
+      {
+        "id": "q6",
+        "type": "degree",
+        "dimension": "structure"
+      },
+      {
+        "id": "q7",
+        "type": "scenario",
+        "dimension": "novelty"
+      },
+      {
+        "id": "q8",
+        "type": "scenario",
+        "dimension": "structure"
+      },
+      {
+        "id": "q9",
+        "type": "tradeoff",
+        "dimension": "novelty"
+      },
+      {
+        "id": "q10",
+        "type": "tradeoff",
+        "dimension": "structure"
+      }
+    ],
+    "requirements": [
+      "两组遵守相同槽位、评分契约和质量要求；不要求同一套题干或措辞。",
+      "共4题情境选择、4题强制取舍、2题程度选择。情境/程度题3至5个实质选项，强制取舍允许2个实质选项；不要把所有题改为四档量表。",
+      "情境题表达一个明确任务；取舍题要有真实互斥的时间或资源限制，且两侧同等值得尊重。",
+      "每个选项只给该题主维度加分；整数权重在-2到2之间，含义与方向可说明。至少涵盖正负两侧。",
+      "避免道德高低、能力优劣、收入条件或真实风险混入偏好。场景中的安全、费用与可用时间应尽量等价。",
+      "每题提供独立的无法选择/跳过出口，不计分、不当作零分。至少3种具体场景，避免同义反复。",
+      "趣味来自午夜旅行社的具体情境和选择，不来自无法解释的颜色到人格映射。",
+      "字数建议：题干不超过140字，选项不超过50字。"
+    ],
+    "scoring": {
+      "version": "midnight-score-v1",
+      "weightMin": -2,
+      "weightMax": 2,
+      "minAnsweredPerDimension": 3,
+      "neutralBand": 0.2,
+      "normalization": "mean answered weight / 2",
+      "missing": "exclude; no result classification if either dimension has fewer than 3 answers",
+      "ties": "abs(normalized score) <= 0.2 yields mixed; show neighboring tendencies",
+      "results": [
+        {
+          "id": "familiar_planned",
+          "title": "灯塔守望员",
+          "novelty": -1,
+          "structure": 1,
+          "description": "你这次更愿意重访有温度的地方，也倾向提前把行程照顾妥当。你的旅行社像一盏准时亮起的灯。"
+        },
+        {
+          "id": "familiar_spontaneous",
+          "title": "月巷漫游者",
+          "novelty": -1,
+          "structure": -1,
+          "description": "你这次偏爱熟悉的街巷，同时愿意把节奏交给当下。目的地可以是老地方，今晚的走法仍然自由。"
+        },
+        {
+          "id": "novel_planned",
+          "title": "星图策展人",
+          "novelty": 1,
+          "structure": 1,
+          "description": "你这次喜欢未见过的风景，也愿意先画出一张路线图。把新鲜体验整理成可抵达的旅程，是这份选择的共同线索。"
+        },
+        {
+          "id": "novel_spontaneous",
+          "title": "流星拾荒者",
+          "novelty": 1,
+          "structure": -1,
+          "description": "你这次倾向陌生的风景，也愿意边走边决定。你的旅行社常在计划之外，拾到一枚值得收藏的夜晚。"
+        }
+      ]
+    }
+  },
+  "instruction": "审计覆盖、重复、映射和体验负担，输出findings数组；每个发现有稳定id。",
+  "previous": [
+    {
+      "stage": "01-blueprint.json",
+      "artifact": {
+        "stage": "01-blueprint",
+        "version": 1,
+        "briefId": "midnight-agency-v1",
+        "executionMode": "codex-authored",
+        "evidence": [
+          "依据共享 brief 的十个固定槽位和评分契约设计；未查看 baseline。",
+          "这是本会话先行写出的蓝图，尚未生成题项或开展审计。"
+        ],
+        "intent": "让答题者担任虚构午夜旅行社的值班设计师，在等价且低风险的选项之间作偏好选择。",
+        "sharedAssumptions": [
+          "各方案安全、费用、可用时间与执行难度相当。",
+          "旅客接受任何列出的方案；不要求为他人猜测偏好。",
+          "只解释本次虚构选择，不推断真实人格、能力或责任心。",
+          "独立跳过入口由界面提供；跳过不计分。"
+        ],
+        "dimensions": [
+          {
+            "id": "novelty",
+            "negative": "重访已熟悉的体验",
+            "positive": "接触尚未经历的体验",
+            "excluded": [
+              "危险偏好",
+              "高价消费",
+              "社交能力",
+              "事前规划"
+            ]
+          },
+          {
+            "id": "structure",
+            "negative": "保留决定到现场",
+            "positive": "在出发前确定安排",
+            "excluded": [
+              "可靠性",
+              "照顾他人的程度",
+              "执行能力",
+              "体验新旧"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "q1",
+            "type": "scenario",
+            "dimension": "novelty",
+            "scene": "午夜地图柜",
+            "task": "挑选今晚沿途风景",
+            "risk": "新路线可能被读成更危险"
+          },
+          {
+            "id": "q2",
+            "type": "scenario",
+            "dimension": "structure",
+            "scene": "发车告示牌",
+            "task": "确定行程细节何时发布",
+            "risk": "规划程度可能与旅客需要混淆"
+          },
+          {
+            "id": "q3",
+            "type": "tradeoff",
+            "dimension": "novelty",
+            "scene": "月光摆渡站",
+            "task": "分配仅有的两张游览券",
+            "risk": "混合方案可能成为不思考的默认项"
+          },
+          {
+            "id": "q4",
+            "type": "tradeoff",
+            "dimension": "structure",
+            "scene": "站点调度室",
+            "task": "分配两枚提前锁定或保留现场决定的调度币",
+            "risk": "提前预约可能被理解为更有保障"
+          },
+          {
+            "id": "q5",
+            "type": "degree",
+            "dimension": "novelty",
+            "scene": "车厢明信片墙",
+            "task": "决定十张风景卡中陌生风景的数量",
+            "risk": "精确比例是约定刻度，不是实际等距心理量"
+          },
+          {
+            "id": "q6",
+            "type": "degree",
+            "dimension": "structure",
+            "scene": "发车前路线便签",
+            "task": "选择出发前确定五个停靠点次序的程度",
+            "risk": "不同细致程度可能暗示责任心"
+          },
+          {
+            "id": "q7",
+            "type": "scenario",
+            "dimension": "novelty",
+            "scene": "夜航车厢电台",
+            "task": "选择同样喜欢的声音主题的熟悉程度",
+            "risk": "新旧可能混入音质或风格偏好"
+          },
+          {
+            "id": "q8",
+            "type": "scenario",
+            "dimension": "structure",
+            "scene": "云台休息站",
+            "task": "决定三项熟悉活动的顺序何时确定",
+            "risk": "要避免与选择新活动混淆"
+          },
+          {
+            "id": "q9",
+            "type": "tradeoff",
+            "dimension": "novelty",
+            "scene": "一夜故事剧场",
+            "task": "用唯一一张演出票选一段故事",
+            "risk": "不同故事的质量不可比"
+          },
+          {
+            "id": "q10",
+            "type": "tradeoff",
+            "dimension": "structure",
+            "scene": "闭店纪念仪式",
+            "task": "在只可携带一张主持卡的约束下选安排方式",
+            "risk": "卡片详细程度可能被当成帮助记忆的能力题"
+          }
+        ],
+        "scoringContract": {
+          "weights": "整数 -2 到 2；每题仅作用于主维度",
+          "directions": "每题至少出现一个负权重和一个正权重",
+          "aggregation": "每维已答权重均值除以 2",
+          "minimumAnsweredPerDimension": 3,
+          "neutralBand": 0.2,
+          "missing": "剔除；不得以零分替代",
+          "results": "沿用 brief 的四种娱乐结果及 mixed/insufficient 状态"
+        },
+        "plannedChecks": [
+          "题干与选项的主维度一致",
+          "真实的资源或时间取舍",
+          "选项覆盖与可同时适合的情形",
+          "反例与不适用场景",
+          "十题的情境多样性",
+          "版本化修改和最终结构校验"
+        ],
+        "risks": [
+          "新奇偏好题难以完全隐去计分方向。",
+          "共同等价假设可能被读者忽略。",
+          "自我审计和合成场景共用当前模型，误差不独立。"
+        ],
+        "limitations": [
+          "蓝图由 Codex 根据 brief 提出，未进行真人需求访谈。",
+          "权重是设计约定，未经数据估计或心理测量验证。"
+        ]
+      }
+    },
+    {
+      "stage": "02-items.json",
+      "artifact": {
+        "stage": "02-items",
+        "version": 1,
+        "quiz": {
+          "schemaVersion": "1.0",
+          "id": "pipeline-v1",
+          "title": "如果你接管一家午夜奇遇旅行社",
+          "subtitle": "十个小决定，看看你会把旅人带向怎样的夜晚。所有方案都安全、可负担；没有合适答案时可以跳过。",
+          "version": 1,
+          "items": [
+            {
+              "id": "q1",
+              "version": 1,
+              "type": "scenario",
+              "dimension": "novelty",
+              "prompt": "午夜地图柜打开了。三条路线都已确认安全，时间和费用相同。今晚你最想带队走哪条？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "熟悉的灯笼巷，每个转角都有旧回忆",
+                  "weights": {
+                    "novelty": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "前半段走灯笼巷，后半段去没走过的街区",
+                  "weights": {
+                    "novelty": 0
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "全程没走过的街区，看看新的夜景",
+                  "weights": {
+                    "novelty": 2
+                  }
+                }
+              ],
+              "rationale": "在等价安全和成本下，按选择中未经历路段的比例区分熟悉与新奇；不以带队能力评分。"
+            },
+            {
+              "id": "q2",
+              "version": 1,
+              "type": "scenario",
+              "dimension": "structure",
+              "prompt": "今晚三个站点已经选好，旅客对安排都没有特殊要求。无论哪种方式都能顺利完成，你会怎样填写发车告示？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "出发前写好站点顺序和各站停留时间",
+                  "weights": {
+                    "structure": 2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "先写站点顺序，停留时间到站再定",
+                  "weights": {
+                    "structure": 0
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "只列三个站点，顺序和停留时间边走边定",
+                  "weights": {
+                    "structure": -2
+                  }
+                }
+              ],
+              "rationale": "路线内容固定，区别仅为决定在出发前还是现场作出；混合方式是实际可执行的安排。"
+            },
+            {
+              "id": "q3",
+              "version": 1,
+              "type": "tradeoff",
+              "dimension": "novelty",
+              "prompt": "月光摆渡站只给你两张等值游览券，今晚用完不能加领。老运河和新开水道同样安全、各需半小时，任一条都可游两次。你怎样用券？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "两张都用在很熟悉的老运河",
+                  "weights": {
+                    "novelty": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "老运河、新开水道各用一张",
+                  "weights": {
+                    "novelty": 0
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "两张都用在尚未去过的新开水道",
+                  "weights": {
+                    "novelty": 2
+                  }
+                }
+              ],
+              "rationale": "两张券构成真实的总量限制；混合选择有实际含义。新水道的选择代表接受未经历体验。"
+            },
+            {
+              "id": "q4",
+              "version": 1,
+              "type": "tradeoff",
+              "dimension": "structure",
+              "prompt": "调度台给你两枚币，分别管今晚两次接驳。每枚只能选：现在锁定接驳时刻，或到站再选。两种方式同价且保证有车，币不能复制。你怎么分配？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "两次都现在锁定时刻",
+                  "weights": {
+                    "structure": 2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "第一次提前锁定，第二次到站再选",
+                  "weights": {
+                    "structure": 0
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "两次都到站再选时刻",
+                  "weights": {
+                    "structure": -2
+                  }
+                }
+              ],
+              "rationale": "每次接驳只能选择一种决策时点，车辆保障和费用固定；按提前安排的次数给分。"
+            },
+            {
+              "id": "q5",
+              "version": 1,
+              "type": "degree",
+              "dimension": "novelty",
+              "prompt": "你要从看过和没看过的夜景中，选十张卡片装饰车厢；画质和风格都合你心意。你希望其中有多少张是自己没见过的风景？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "0 张，全部是熟悉的风景",
+                  "weights": {
+                    "novelty": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "2 张，多保留熟悉的风景",
+                  "weights": {
+                    "novelty": -1
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "5 张，新旧各半",
+                  "weights": {
+                    "novelty": 0
+                  }
+                },
+                {
+                  "id": "d",
+                  "text": "8 张，以没见过的风景为主",
+                  "weights": {
+                    "novelty": 1
+                  }
+                },
+                {
+                  "id": "e",
+                  "text": "10 张，全部是没见过的风景",
+                  "weights": {
+                    "novelty": 2
+                  }
+                }
+              ],
+              "rationale": "用具体数量表达新奇偏好的程度；计分是约定的有序等级，不声称心理距离等距。"
+            },
+            {
+              "id": "q6",
+              "version": 1,
+              "type": "degree",
+              "dimension": "structure",
+              "prompt": "五个停靠点你都熟悉，怎么排列都不影响路程或开放时间。发车前，你通常想把顺序确定到什么程度？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "不先定，到每一站再选下一站",
+                  "weights": {
+                    "structure": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "只定第一站，后面现场选",
+                  "weights": {
+                    "structure": -1
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "定好前两三站，剩下现场选",
+                  "weights": {
+                    "structure": 1
+                  }
+                },
+                {
+                  "id": "d",
+                  "text": "五站顺序全部定好",
+                  "weights": {
+                    "structure": 2
+                  }
+                }
+              ],
+              "rationale": "保持地点及实际可行性相同，按出发前已确定的顺序范围评分；题目不评价是否善于安排行程。"
+            },
+            {
+              "id": "q7",
+              "version": 1,
+              "type": "scenario",
+              "dimension": "novelty",
+              "prompt": "夜航电台准备了三段同样长的节目，声音风格都合你心意。今晚你更想在车厢里播放哪一段？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "已经听过很多次的那段，连停顿都熟悉",
+                  "weights": {
+                    "novelty": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "熟悉的主持人，讲一段从没听过的内容",
+                  "weights": {
+                    "novelty": 1
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "没听过的主持人，讲一段全新的内容",
+                  "weights": {
+                    "novelty": 2
+                  }
+                }
+              ],
+              "rationale": "正向选项包含未经历内容；熟悉主持人的新内容兼有熟悉与新鲜线索，给予较小正权重。"
+            },
+            {
+              "id": "q8",
+              "version": 1,
+              "type": "scenario",
+              "dimension": "structure",
+              "prompt": "云台休息站有盖章、听钟、看星图三项你熟悉的活动。时间足够全部参加，怎么排都能完成。你会何时决定顺序？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "出发去休息站前就排好三项顺序",
+                  "weights": {
+                    "structure": 2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "先决定第一项，余下两项到场再排",
+                  "weights": {
+                    "structure": 0
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": "到场后看当时心情，再决定先做什么",
+                  "weights": {
+                    "structure": -2
+                  }
+                }
+              ],
+              "rationale": "活动内容和总量不变，仅比较提前与现场决定；不把跳过活动误当成随性。"
+            },
+            {
+              "id": "q9",
+              "version": 1,
+              "type": "tradeoff",
+              "dimension": "novelty",
+              "prompt": "一夜故事剧场的两场演出同时开始，你只有一张票，也不能中途换场。两场时长、口碑和风格相当。你把票投给哪场？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "重演我喜欢的老故事，回到熟悉的情节",
+                  "weights": {
+                    "novelty": -2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "一部我从未听过的新故事，第一次走进情节",
+                  "weights": {
+                    "novelty": 2
+                  }
+                }
+              ],
+              "rationale": "同时开场和一张票形成实质取舍；同等可接受的演出条件下比较重访和初次体验。"
+            },
+            {
+              "id": "q10",
+              "version": 1,
+              "type": "tradeoff",
+              "dimension": "structure",
+              "prompt": "闭店前有二十分钟纪念仪式。自动主持器只能读取一张卡，执行和计时都由它负责；两张卡包含相同活动，你会放入哪张？",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "顺序卡：现在确定活动顺序和每段时长",
+                  "weights": {
+                    "structure": 2
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": "即兴卡：每段开始时再选活动和时长",
+                  "weights": {
+                    "structure": -2
+                  }
+                }
+              ],
+              "rationale": "只有一个卡槽，无法兼用两种安排；自动主持排除记忆及执行能力差异，评分依据是决定时点。"
+            }
+          ]
+        },
+        "evidence": [
+          "初稿依据已保存的 01-blueprint 独立撰写。",
+          "已采用 brief 更新：取舍题可以只提供两个实质选项。"
+        ],
+        "risks": [
+          "某些中间选项可能不能覆盖另一种混合安排。",
+          "等价条件是虚构题设，不保证读者自然接受。",
+          "评分方向可能较容易猜测。"
+        ],
+        "limitations": [
+          "尚未经过下一阶段自我审计。",
+          "尚未得到真人理解、趣味性或选项适配数据。"
+        ]
+      }
+    },
+    {
+      "stage": "03-item-audit.json",
+      "artifact": {
+        "stage": "03-item-audit",
+        "version": 1,
+        "targetQuizId": "pipeline-v1",
+        "reviewer": "当前 Codex 会话的题项审阅角色；不是独立评审者",
+        "evidence": [
+          "审计对象是已落盘的 02-items.json 初稿。",
+          "逐项核对题干、选项、主维度与权重；以下是文本可复核问题或待验证风险。"
+        ],
+        "findings": [
+          {
+            "id": "F01",
+            "itemId": "q3",
+            "severity": "moderate",
+            "criterion": "novelty-anchor",
+            "quotedSpan": "任一条都可游两次",
+            "counterexample": "两次选择新开水道时，第二次已不再是首次体验；与老、新各一次相比，不能简单说它包含两次尚未经历体验。",
+            "suggestedChange": "提供两条已游过水道和两条未游过水道，每条只游一次，再在固定两张券中分配。",
+            "uncertainty": "对某条新水道连续游两次是否仍代表更强探索偏好，需要实际受访者解释；当前权重的文字依据不充分。"
+          },
+          {
+            "id": "F02",
+            "itemId": "q4",
+            "severity": "moderate",
+            "criterion": "option-coverage",
+            "quotedSpan": "第一次提前锁定，第二次到站再选",
+            "counterexample": "想第一次临场选、第二次提前定的人没有对应混合选项，虽然其提前决定次数也为一次。",
+            "suggestedChange": "把混合项写为一次提前、一次现场，哪次由答题者决定。",
+            "uncertainty": "是否造成真人卡题尚未测量；遗漏的安排可由题面直接构造。"
+          },
+          {
+            "id": "F03",
+            "itemId": "q5",
+            "severity": "moderate",
+            "criterion": "response-coverage",
+            "quotedSpan": "你希望其中有多少张",
+            "counterexample": "希望 4 张或 6 张陌生风景的人无法精确选择，题面没有要求选最接近一档。",
+            "suggestedChange": "用不重叠且覆盖 0–10 的数量区间替代精确点值，保留五档程度题。",
+            "uncertainty": "区间宽度和档位权重仍是设计约定。"
+          },
+          {
+            "id": "F04",
+            "itemId": "q10",
+            "severity": "moderate",
+            "criterion": "single-target",
+            "quotedSpan": "每段开始时再选活动和时长",
+            "counterexample": "即兴卡是否允许重复某项、跳过某项并不明确；两卡可能不仅改变决定时点，还改变活动内容和总量。",
+            "suggestedChange": "明确两卡都必须完成相同三项活动，时长总计二十分钟，现场只选剩余项目顺序和分配。",
+            "uncertainty": "虚构主持器自动调平时间的设定是否容易理解，需要真人验证。"
+          },
+          {
+            "id": "F05",
+            "itemId": "q7",
+            "severity": "uncertain",
+            "criterion": "scoring-interpretation",
+            "quotedSpan": "熟悉的主持人，讲一段从没听过的内容",
+            "counterexample": "有人看重声音熟悉感，有人看重内容新鲜感；同一选择可能具有不同理由。",
+            "suggestedChange": "暂保留 +1 的设计约定，记录这一交叉线索；后续访谈询问选择所依据的具体部分。",
+            "uncertainty": "不能由文本审计证明应改为 0 或其他权重。"
+          },
+          {
+            "id": "F06",
+            "itemId": "q6",
+            "severity": "uncertain",
+            "criterion": "scale-anchor",
+            "quotedSpan": "定好前两三站，剩下现场选",
+            "counterexample": "五站中预定二站和三站在题面合成一档；+1 的正向权重未必符合答题者对中间程度的理解。",
+            "suggestedChange": "保留原锚点并标记为校准问题，不因模型偏好立即改权重。",
+            "uncertainty": "没有经验数据支持更精确的等距映射。"
+          }
+        ],
+        "itemChecks": [
+          {
+            "itemId": "q1",
+            "findingIds": [],
+            "note": "熟悉、新旧混合、陌生路线有可解释的差别；旧回忆的情绪色彩仍须访谈。"
+          },
+          {
+            "itemId": "q2",
+            "findingIds": [],
+            "note": "站点固定，三种安排均可执行；暂无明确文本缺陷。"
+          },
+          {
+            "itemId": "q3",
+            "findingIds": [
+              "F01"
+            ]
+          },
+          {
+            "itemId": "q4",
+            "findingIds": [
+              "F02"
+            ]
+          },
+          {
+            "itemId": "q5",
+            "findingIds": [
+              "F03"
+            ]
+          },
+          {
+            "itemId": "q6",
+            "findingIds": [
+              "F06"
+            ]
+          },
+          {
+            "itemId": "q7",
+            "findingIds": [
+              "F05"
+            ]
+          },
+          {
+            "itemId": "q8",
+            "findingIds": [],
+            "note": "三项活动固定且均完成；决定时点可解释。"
+          },
+          {
+            "itemId": "q9",
+            "findingIds": [],
+            "note": "同时开场且不可换场构成真实取舍；二选项经 brief 允许。"
+          },
+          {
+            "itemId": "q10",
+            "findingIds": [
+              "F04"
+            ]
+          }
+        ],
+        "risks": [
+          "同一模型审阅自己的初稿，可能漏报或偏爱自己的解释。",
+          "缺陷数量不能当作质量分数；不确定项不能算已确认缺陷。"
+        ],
+        "limitations": [
+          "无真人数据，无独立人工标签。",
+          "本阶段没有修改初稿。"
+        ]
+      }
+    },
+    {
+      "stage": "04-simulation.json",
+      "artifact": {
+        "stage": "04-simulation",
+        "version": 1,
+        "targetQuizId": "pipeline-v1",
+        "synthetic": true,
+        "executionMode": "codex-authored-scenario-replay",
+        "independentSampling": false,
+        "blinding": "任务要求从题面回答，不以分数挑选答案；但同一会话模型已经见过蓝图、计分与审计，不能声称真正盲测。",
+        "evidence": [
+          "本阶段实际逐题撰写了八个预定行为场景的选择与卡点，未使用随机数生成假受访者。",
+          "null 表示此合成场景选择跳过，不是零分。",
+          "这些是同一 Codex 会话的合成回答，非真人，非独立 API 采样，不能估计人群频率。"
+        ],
+        "scenarios": [
+          {
+            "id": "S1",
+            "condition": "偏爱重访熟悉体验，也喜欢在出发前安排妥当；有足够耐心读题。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "想回到认识的街巷。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "先把三站的顺序与时间写好。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "同一条老运河再游一次也愉快。",
+                "flags": []
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "两次接驳都希望事先确定。",
+                "flags": []
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "车厢挂熟悉风景就很舒服。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "d",
+                "alternatives": [],
+                "reason": "发车前确定五站顺序。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "连停顿都知道的节目有陪伴感。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "到场前就知道先做哪件事。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "想再看喜欢的情节。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "顺序卡正合我意。",
+                "flags": []
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "condition": "偏爱首次体验，愿意把安排留到现场；不把陌生理解成冒险。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "想看还没见过的整片街区。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "既然能完成，就到时再排。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "c",
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "先想选新水道，但第二圈已经见过了；我更想两圈都不同。",
+                "flags": [
+                  "unclear"
+                ]
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "有车保障，就到站再定。",
+                "flags": []
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "e",
+                "alternatives": [],
+                "reason": "十张都希望有新鲜感。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "每到一站再决定下一站。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "声音与内容都想换新的。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "到场再决定第一项。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "只进一场就选没听过的。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "想把决定留到每段开始。",
+                "flags": []
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "condition": "倾向新旧搭配；开始部分愿意临场看，结束部分希望提前确定。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "熟路与新路各一段。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "顺序先定，停多久现场调整。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "两张券各用在一种体验。",
+                "flags": []
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": null,
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "我想第一次到站再选、第二次提前锁定；现有混合项次序相反。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "新旧各半刚好。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "想先定一部分，也留一部分。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "喜欢熟悉声音讲新内容。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "只定第一项足够。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "a",
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "这次想重看喜欢的故事，虽也喜欢新故事。",
+                "flags": [
+                  "meaningful_tradeoff"
+                ]
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "短仪式可以到现场再决定。",
+                "flags": []
+              }
+            ]
+          },
+          {
+            "id": "S4",
+            "condition": "对熟悉和陌生体验都很喜欢；有真实资源约束时愿意混合，但无法为单次戏票排出稳定优先级。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "b",
+                "alternatives": [
+                  "a",
+                  "c"
+                ],
+                "reason": "混合路线让我不用舍弃两种喜欢。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "b",
+                "alternatives": [
+                  "c"
+                ],
+                "reason": "能接受半安排半临场。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "两种路线都想体验。",
+                "flags": []
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "各用一种接驳方式。",
+                "flags": []
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "选一半新景，一半旧景。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "c",
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "定部分就可以，不必全部固定。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "b",
+                "alternatives": [
+                  "a",
+                  "c"
+                ],
+                "reason": "熟悉主持人加新内容是可行折中。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "第一项先定，其他灵活。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": null,
+                "alternatives": [
+                  "a",
+                  "b"
+                ],
+                "reason": "一张票不能两场都看，但两场同样吸引；我选择跳过。",
+                "flags": [
+                  "meaningful_tradeoff"
+                ]
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "a",
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "本次稍倾向让仪式按固定节奏进行。",
+                "flags": []
+              }
+            ]
+          },
+          {
+            "id": "S5",
+            "condition": "没有旅行社、摆渡或主持经历；能想象一般场景，但遇到过于技术化的机关设定会跳过。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "可以想象走没去过的街区。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "列顺序、到了再停多久比较好理解。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "当作两张游船券，各玩一次。",
+                "flags": []
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": null,
+                "alternatives": [],
+                "reason": "不清楚调度币如何管接驳时刻，很难代入。",
+                "flags": [
+                  "unclear"
+                ]
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "装饰卡片可以想象，选各半。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": null,
+                "alternatives": [
+                  "b",
+                  "c"
+                ],
+                "reason": "想象不出五站任意排列都不影响路程，缺少确定偏好。",
+                "flags": [
+                  "unclear"
+                ]
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": null,
+                "alternatives": [],
+                "reason": "没有熟悉主持人的具体想象，暂时选不出。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "先选盖章，再看其他两项，能理解。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "可以把老故事想成自己喜欢的童话。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": null,
+                "alternatives": [],
+                "reason": "自动主持器是什么、临场怎样控制，没想清楚。",
+                "flags": [
+                  "unclear"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S6",
+            "condition": "只想快速体验，倾向略读前半句和选项；此处由模型扮演略读，不能代表真实低耐心用户。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "新街区听着有趣。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "看到边走边定就选了。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "只记住新开水道，没仔细想第二次。",
+                "flags": [
+                  "skimming_assumption"
+                ]
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "没弄清两枚币，暂选中间；题干读着费劲。",
+                "flags": [
+                  "unclear",
+                  "skimming_assumption"
+                ]
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": "d",
+                "alternatives": [
+                  "e"
+                ],
+                "reason": "想大部分用新景，八张差不多。",
+                "flags": []
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "第一站先定就行。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "新内容但声音熟悉。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "到场看心情。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "想听新故事。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "即兴卡这个名字吸引我，没想活动会不会漏。",
+                "flags": [
+                  "skimming_assumption"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S7",
+            "condition": "按字面理解选项，想先弄清限制；期望在明确数量与安排上找到准确对应。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "半新半旧意思明确。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "愿意在出发前把两类细节写清。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": null,
+                "alternatives": [
+                  "b",
+                  "c"
+                ],
+                "reason": "我想两次都体验不同新景，但 c 实际让同一新水道游两次。",
+                "flags": [
+                  "no_fit",
+                  "unclear"
+                ]
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": null,
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "第一回想临场，第二回想提前，找不到这一项。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": null,
+                "alternatives": [
+                  "b",
+                  "c"
+                ],
+                "reason": "我希望四张，但没有四张，也没说选最接近。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "我想确定两站，文字明确包含两站。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "新内容是决定因素。",
+                "flags": []
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "先定第一项，再排剩余两项。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "不能换场，所以选新故事。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": null,
+                "alternatives": [
+                  "a",
+                  "b"
+                ],
+                "reason": "即兴卡能重复或漏活动吗？若允许，比较的就不只是顺序。",
+                "flags": [
+                  "unclear"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S8",
+            "condition": "喜欢熟悉内容的新呈现；有明确的六成新风景偏好，希望第二次接驳先定、第一次灵活。",
+            "responses": [
+              {
+                "itemId": "q1",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "新旧两种街景搭配可以接受。",
+                "flags": []
+              },
+              {
+                "itemId": "q2",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "定路线顺序而不锁定停留时长。",
+                "flags": []
+              },
+              {
+                "itemId": "q3",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "一张看老水道，一张看新水道。",
+                "flags": []
+              },
+              {
+                "itemId": "q4",
+                "chosenOption": null,
+                "alternatives": [
+                  "b"
+                ],
+                "reason": "需要反过来的混合安排。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q5",
+                "chosenOption": null,
+                "alternatives": [
+                  "c",
+                  "d"
+                ],
+                "reason": "准确想要六张新风景，不想擅自替题目取整。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q6",
+                "chosenOption": "c",
+                "alternatives": [],
+                "reason": "先确定部分停靠次序比较合适。",
+                "flags": []
+              },
+              {
+                "itemId": "q7",
+                "chosenOption": null,
+                "alternatives": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "reason": "我想听新主持人讲熟悉内容，三项里没有。",
+                "flags": [
+                  "no_fit"
+                ]
+              },
+              {
+                "itemId": "q8",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "先定一个活动，剩余现场选。",
+                "flags": []
+              },
+              {
+                "itemId": "q9",
+                "chosenOption": "a",
+                "alternatives": [],
+                "reason": "喜欢的旧故事更吸引我。",
+                "flags": []
+              },
+              {
+                "itemId": "q10",
+                "chosenOption": "b",
+                "alternatives": [],
+                "reason": "在确保活动都能进行时倾向现场安排。",
+                "flags": [
+                  "conditional_answer"
+                ]
+              }
+            ]
+          }
+        ],
+        "newCandidates": [
+          {
+            "id": "S-F01",
+            "itemId": "q7",
+            "scenarioIds": [
+              "S8"
+            ],
+            "evidence": "新主持人讲熟悉内容这一可构造的组合缺失。",
+            "interpretation": "是覆盖候选，不是实际人群需求比例；可增加一个混合项，但必须说明其映射。"
+          },
+          {
+            "id": "S-F02",
+            "itemId": "q4",
+            "scenarioIds": [
+              "S5",
+              "S6"
+            ],
+            "evidence": "调度币设定增加了理解步骤。",
+            "interpretation": "合成体验不能证明阅读负担；可直接改成两次接驳各有一种安排权，不必用币作隐喻。"
+          },
+          {
+            "id": "S-F03",
+            "itemId": "q9",
+            "scenarioIds": [
+              "S4"
+            ],
+            "evidence": "场景在真实二选一取舍中跳过。",
+            "interpretation": "不据此判为题目缺陷；跳过正是为无法做取舍的答题者提供出口。"
+          }
+        ],
+        "risks": [
+          "场景条件有意覆盖压力情形，不代表真实用户组成。",
+          "模型已见前一阶段发现，审计与模拟可能互相确认同一偏差。",
+          "没有测量真实作答耗时；不能把略读描述当成行为数据。"
+        ],
+        "limitations": [
+          "八个场景不是八名受访者；不得计算真人发生率、置信区间或显著性。",
+          "未做独立模型复核。",
+          "未证明修改后会更有趣或更准确。"
+        ]
+      }
+    }
+  ],
+  "contract": {
+    "quizFields": [
+      "schemaVersion",
+      "id",
+      "title",
+      "subtitle",
+      "version",
+      "items"
+    ],
+    "itemFields": [
+      "id",
+      "version",
+      "type",
+      "dimension",
+      "prompt",
+      "options",
+      "rationale"
+    ],
+    "optionFields": [
+      "id",
+      "text",
+      "weights"
+    ],
+    "weights": "Only the slot dimension; integer -2..2; cover both signs",
+    "version": "positive integer; increment on revision",
+    "syntheticEvidenceIsNotHumanEvidence": true
+  }
+}

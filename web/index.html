@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="接管一家午夜旅行社，用两次小小夜游，体验不同的趣味测试设计。离线运行，反馈由你决定是否导出。">
+  <title>午夜奇遇旅行社 · AI Quiz Designer</title>
+  <!--APP_STYLE-->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" id="brand-link" aria-label="午夜奇遇旅行社，回到当前步骤">
+        <span class="brand-symbol" aria-hidden="true">✳</span>
+        <span>午夜奇遇旅行社<small>MIDNIGHT / LITTLE ADVENTURES</small></span>
+      </a>
+      <div class="header-right"><span class="local-badge"><i aria-hidden="true"></i> 本地体验</span><button type="button" id="reset-button" class="quiet-button">重新开始</button></div>
+    </header>
+    <main id="main" tabindex="-1"><div id="app"><p class="loading-note">正在展开今晚的星图…</p></div></main>
+    <footer class="site-footer"><span>一个关于选择的小实验 <span aria-hidden="true">↗</span></span><span>纯属娱乐 · 不作人格或心理诊断</span></footer>
+    <p id="storage-note" class="storage-note" role="status" aria-live="polite"></p>
+  </div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <span class="eyebrow">重新出发</span>
+      <h2 id="reset-title">要开启新的夜游吗？</h2>
+      <p id="reset-description">这会清除本机保存的本次答案与反馈，并重新随机安排两套测试的顺序。已下载的文件不受影响。</p>
+      <div class="dialog-actions"><button value="cancel" class="secondary-button">保留这次记录</button><button value="reset" class="primary-button">清除并重新开始</button></div>
+    </form>
+  </dialog>
+  <!--QUIZ_DATA-->
+  <!--CORE_SCRIPT-->
+  <!--APP_SCRIPT-->
+</body>
+</html>

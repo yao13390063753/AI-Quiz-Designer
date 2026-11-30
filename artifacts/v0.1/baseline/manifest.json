@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "fb88d2ca-0042-4a55-81ec-bdc3b6733688",
+  "flow": "baseline",
+  "createdAt": "2026-11-30T16:55:19.386Z",
+  "provider": "recorded-codex",
+  "executionMode": "codex-authored-replay",
+  "status": "complete",
+  "externalApiCalls": 0,
+  "nextIndex": 1,
+  "briefSha256": "0670854e5e9b2a9a27f2cf0fce188d0a2e70db7b1bec9b57eeb0ffef7e668eaa",
+  "artifacts": [
+    {
+      "stage": "01-direct.json",
+      "path": "responses/01-direct.json",
+      "sha256": "2e2bcc81b1aae9ddd68599377a9ba1e59c1df7cc17aad039076e740aeea0f002",
+      "bytes": 6621,
+      "requestPath": "requests/01-direct.json",
+      "requestSha256": "0b418a9c0752abc29c4225e738c9bc4c24aff0f7bdf02eb3e7bc6ab14fcf2a36",
+      "source": "baseline/01-direct.json"
+    }
+  ],
+  "completedAt": "2026-11-30T16:55:19.437Z",
+  "final": {
+    "path": "final.json",
+    "sha256": "ade0da752cd697f2e52c068ce04dc6f9da613b98c9355ddec4698e1c2854c18e"
+  },
+  "deterministicChecks": {
+    "schemaValid": true,
+    "allDirectionalResultsReachable": true,
+    "missingAnswersExcluded": true,
+    "reachableDirections": {
+      "novelty": [
+        -1,
+        0,
+        1
+      ],
+      "structure": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "method": "exact dynamic programming over independent dimension score sums; not a human distribution"
+  },
+  "provenance": {
+    "provider": "recorded-codex",
+    "executionMode": "codex-authored-replay",
+    "externalApiCalls": 0,
+    "responseImports": 1,
+    "generatedDuringReplay": false,
+    "authorship": "Artifacts supplied from Codex session or manual import; provenance is recorded, not cryptographically verified",
+    "limitation": "Replay validates stored workflow artifacts. It is not new model generation, an independent experiment, or proof of improved quality."
+  }
+}

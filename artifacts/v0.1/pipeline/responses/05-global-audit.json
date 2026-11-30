@@ -1,0 +1,22 @@
+{
+  "stage":"05-global-audit",
+  "version":1,
+  "targetQuizId":"pipeline-v1",
+  "evidence":["整库人工核对为 10 题：4 个情境题、4 个取舍题、2 个程度题；两维各 5 题。", "题项已覆盖地图、接驳、装饰、声音、活动和剧场等场景。", "合成场景揭示的候选问题与单题审计合并登记，不作为独立证实。"],
+  "findings":[
+    {"id":"G01","itemId":"q7","severity":"moderate","criterion":"controlled-comparison","relatedFindingIds":["F05","S-F01"],"evidence":"原题同时改变主持人熟悉度和内容熟悉度，列出了四种组合中的三种；合成场景 S8 提出了缺失组合。","decision":"修改时固定主持人，仅改变节目内容中已听过/未听过的比例，以减少评分需解释的来源。","risk":"固定主持人会缩窄题目覆盖，不能满足所有声音偏好；应继续允许跳过。"},
+    {"id":"G02","itemId":"q4","severity":"minor","criterion":"reading-burden","relatedFindingIds":["F02","S-F02"],"evidence":"两枚调度币只是在代表两次安排权，没有增加必要的取舍信息。","decision":"去掉币的隐喻，直接说明两次接驳各只能采用一种安排方式，并补齐混合次序。","risk":"措辞更直接是否降低趣味性，尚无真人证据。"},
+    {"id":"G03","itemId":null,"severity":"uncertain","criterion":"result-transparency","evidence":"两维的熟悉/陌生、提前/现场线索贯穿题库，认真读者可能猜到映射。","decision":"保留可解释的线索，不加入无关题或任意反向计分；在真人反馈中单独收集 obvious 标记。","risk":"隐蔽性不能由本次自我审计证明。"},
+    {"id":"G04","itemId":"q6","severity":"uncertain","criterion":"weight-calibration","relatedFindingIds":["F06"],"evidence":"程度题四档权重为 -2、-1、1、2；没有专门的 0 档，但这并不违反 brief，亦无经验数据要求修改。","decision":"保留，记录未来校准问题；不为追求选项或结果均匀而重设权重。","risk":"中间档位怎样影响混合结果需要用真实作答和敏感性分析检查。"}
+  ],
+  "revisionPlan":[
+    {"itemId":"q3","findingIds":["F01"],"action":"把重复游同一路改为四条水道中选两条，消除第二次已熟悉的矛盾。"},
+    {"itemId":"q4","findingIds":["F02","G02"],"action":"直接描述两次接驳安排，允许任一次提前、另一次现场。"},
+    {"itemId":"q5","findingIds":["F03"],"action":"数量点值改为覆盖全部整数的五个区间。"},
+    {"itemId":"q7","findingIds":["F05","G01"],"action":"固定主持人，以内容新旧构成作为唯一比较。"},
+    {"itemId":"q10","findingIds":["F04"],"action":"明确相同三项均需完成，时间由主持器总量约束。"}
+  ],
+  "unchangedItems":["q1","q2","q6","q8","q9"],
+  "risks":["多个情境仍重复同一个潜在选择线索；不同故事包装不能证明内容覆盖充分。", "所有预设结果的可达性需由评分程序检查，本阶段未运行引擎。", "G03、G04 保持未解决；自我审阅不能证明它们无影响。"],
+  "limitations":["没有独立评委。", "这里只决定文本修订，不宣称质量分、信度或效度提升。", "本阶段保持初稿不变；下一阶段才写入新的题项版本。"]
+}

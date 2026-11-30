@@ -11,3 +11,8 @@ raw-responses/
 work/
 .DS_Store
 Thumbs.db
+node_modules/
+runs/
+test-results/
+playwright-report/
+*.log

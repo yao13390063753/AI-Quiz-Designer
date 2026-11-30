@@ -1,0 +1,16 @@
+{
+  "format":"request-summaries-not-exact-transcripts",
+  "executionMode":"codex-authored",
+  "context":"当前会话读取共同 brief 与 V0.1 契约，按顺序编写并保存各阶段；没有向第三方模型服务发送这些提示。",
+  "sharedRequest":"生成中文午夜奇遇旅行社的十道娱乐题，遵循固定题型/维度槽位、单题单主维度整数权重和统一跳过规则；保留真实初稿、可定位审计、合成压力场景及关联修改；不声称真人验证或独立统计证据。",
+  "stages":[
+    {"stage":"01-blueprint.json","inputArtifacts":["../brief.json"],"requestSummary":"先定义维度含义、排除的混杂、十个场景与每题任务；明确评分和检查计划，在写题之前保存。","outputSummary":"维度定义、十槽位场景蓝图、风险和评分约定。"},
+    {"stage":"02-items.json","inputArtifacts":["../brief.json","01-blueprint.json"],"requestSummary":"按蓝图认真生成十题，不故意劣化初稿；取舍题可用两项，实质分配可用三项；先落盘完整初稿再审计。","outputSummary":"pipeline-v1 初稿，十题及每项设计理由。"},
+    {"stage":"03-item-audit.json","inputArtifacts":["../brief.json","02-items.json"],"requestSummary":"逐题检查题面、选项、计分一致性和可构造反例；可无发现，区分具体问题与不确定锚点，不在本阶段改题。","outputSummary":"六条发现及十题检查记录。"},
+    {"stage":"04-simulation.json","inputArtifacts":["02-items.json","03-item-audit.json"],"requestSummary":"顺序扮演八种预设行为条件，逐题给出选择、备选和卡点；从题面说明理由，明确同会话已看过审计，不是假装独立盲测。","outputSummary":"八个合成场景、八十条回答及三条候选观察。"},
+    {"stage":"05-global-audit.json","inputArtifacts":["01-blueprint.json","02-items.json","03-item-audit.json","04-simulation.json"],"requestSummary":"检查整库覆盖、选项组合、阅读负担和评分解释；合并审计与模拟的候选，但不视为独立证实；决定最小必要修订。","outputSummary":"四条全局发现、五题修订计划及保留问题。"},
+    {"stage":"06-revision.json","inputArtifacts":["02-items.json","03-item-audit.json","04-simulation.json","05-global-audit.json"],"requestSummary":"仅修改登记问题，保留完整 before/after、finding IDs 与理由；整卷和修改题目升级版本，未改题保留原版本。","outputSummary":"pipeline-v2，修改 q3、q4、q5、q7、q10；其余五题不变。"},
+    {"stage":"07-final-audit.json","inputArtifacts":["../brief.json","02-items.json","03-item-audit.json","04-simulation.json","05-global-audit.json","06-revision.json"],"requestSummary":"复核文字修订和未解决风险；实际运行 Node JSON/契约校验及评分路径枚举，不再改题，不把结构通过视为质量改善。","outputSummary":"实际确定性检查结果、五组文字修订核对与三条仍需验证发现。"}
+  ],
+  "limitations":["这是请求意图摘要，不是完整上下文或模型原始思维记录。", "不同阶段沿用同一会话上下文，角色分工不能产生统计独立性。", "未记录精确 token 费用，因为当前会话没有可用的逐阶段计费数据。"]
+}

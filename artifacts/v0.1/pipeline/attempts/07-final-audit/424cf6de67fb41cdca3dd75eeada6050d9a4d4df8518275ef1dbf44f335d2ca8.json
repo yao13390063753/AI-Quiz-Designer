@@ -1,0 +1,140 @@
+{
+  "stage": "07-final-audit",
+  "version": 1,
+  "targetQuizId": "pipeline-v2",
+  "findings": [
+    {
+      "id": "FF01",
+      "itemId": "q6",
+      "severity": "uncertain",
+      "relatedFindingIds": [
+        "F06",
+        "G04"
+      ],
+      "status": "unresolved",
+      "evidence": "两三站的中间档位仍为 +1；没有经验校准证据。",
+      "nextStep": "真人访谈询问锚点理解；后续单独做权重敏感性分析。"
+    },
+    {
+      "id": "FF02",
+      "itemId": null,
+      "severity": "uncertain",
+      "relatedFindingIds": [
+        "G03"
+      ],
+      "status": "unresolved",
+      "evidence": "熟悉/新奇和预先/现场的比较线索仍可被看出。",
+      "nextStep": "收集真人 obvious 反馈，不能以隐藏线索牺牲可解释性。"
+    },
+    {
+      "id": "FF03",
+      "itemId": "q10",
+      "severity": "uncertain",
+      "relatedFindingIds": [
+        "F04"
+      ],
+      "status": "needs-human-check",
+      "evidence": "活动数量与总时长已写明，但自动主持器调平时间是虚构机制。",
+      "nextStep": "核查参与者能否复述限制，并确认是否觉得有趣。"
+    }
+  ],
+  "addressedByText": [
+    {
+      "findingIds": [
+        "F01"
+      ],
+      "itemId": "q3",
+      "check": "每条水道只游一次；两条陌生路线不再重复。"
+    },
+    {
+      "findingIds": [
+        "F02",
+        "G02"
+      ],
+      "itemId": "q4",
+      "check": "混合项明确哪次由答题者决定；已移除调度币。"
+    },
+    {
+      "findingIds": [
+        "F03"
+      ],
+      "itemId": "q5",
+      "check": "五档为 0–1、2–3、4–6、7–8、9–10，无重叠且覆盖全部合法整数。"
+    },
+    {
+      "findingIds": [
+        "F05",
+        "G01"
+      ],
+      "itemId": "q7",
+      "check": "主持人固定，内容分为熟悉、新旧各半、全新；中间权重同时改为 0。"
+    },
+    {
+      "findingIds": [
+        "F04"
+      ],
+      "itemId": "q10",
+      "check": "两卡明确都完成相同三项；总时长二十分钟。"
+    }
+  ],
+  "deterministicChecks": {
+    "jsonParsedFiles": [
+      "01-blueprint.json",
+      "02-items.json",
+      "03-item-audit.json",
+      "04-simulation.json",
+      "05-global-audit.json",
+      "06-revision.json"
+    ],
+    "briefValidated": true,
+    "initialAndFinalQuizzesValidated": true,
+    "items": 10,
+    "types": {
+      "scenario": 4,
+      "tradeoff": 4,
+      "degree": 2
+    },
+    "dimensionItems": {
+      "novelty": 5,
+      "structure": 5
+    },
+    "syntheticScenarios": 8,
+    "syntheticResponses": 80,
+    "changedItems": [
+      "q3",
+      "q4",
+      "q5",
+      "q7",
+      "q10"
+    ],
+    "allBeforeAfterAndFindingReferencesValid": true,
+    "maxPromptLength": 62,
+    "maxOptionLength": 22,
+    "enumeratedCompletePaths": 58320,
+    "resultPathCounts": {
+      "familiar_planned": 3876,
+      "mixed": 42816,
+      "familiar_spontaneous": 3876,
+      "novel_planned": 3876,
+      "novel_spontaneous": 3876
+    },
+    "emptyAnswersInsufficient": true,
+    "minimumThreePerDimensionChecked": true,
+    "interpretation": "枚举数量是答题组合的程序属性，不是概率、模拟用户比例或真人结果分布。"
+  },
+  "evidence": [
+    "使用 Node 实际解析六个前序 JSON，并调用仓库 validateBrief、validateQuiz 与 scoreQuiz。",
+    "逐一枚举最终题库的全部完整答题组合，四种结果及 mixed 均可达。",
+    "比对修改前后完整题项、版本及 finding IDs；模拟回答均引用初稿的合法选项。"
+  ],
+  "risks": [
+    "结构通过不证明中文语义无歧义。",
+    "最终文本复核由同一会话完成，不是独立盲评。",
+    "修订后未重新采集独立模拟样本，也没有真人复测。"
+  ],
+  "limitations": [
+    "没有总体质量得分、效度结论或相对 baseline 的胜负判断。",
+    "未检查全部缺失组合；仅实测空答和最低作答阈值边界。",
+    "无外部模型 API 调用。"
+  ]
+}

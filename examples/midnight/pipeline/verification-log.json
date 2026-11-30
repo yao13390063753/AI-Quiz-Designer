@@ -1,0 +1,50 @@
+{
+  "command": "node examples/midnight/pipeline/verify-content.mjs",
+  "execution": "Actual Node execution; no external API calls",
+  "matchesSavedFinalAudit": true,
+  "checks": {
+    "jsonParsedFiles": [
+      "01-blueprint.json",
+      "02-items.json",
+      "03-item-audit.json",
+      "04-simulation.json",
+      "05-global-audit.json",
+      "06-revision.json"
+    ],
+    "briefValidated": true,
+    "initialAndFinalQuizzesValidated": true,
+    "items": 10,
+    "types": {
+      "scenario": 4,
+      "tradeoff": 4,
+      "degree": 2
+    },
+    "dimensionItems": {
+      "novelty": 5,
+      "structure": 5
+    },
+    "syntheticScenarios": 8,
+    "syntheticResponses": 80,
+    "changedItems": [
+      "q3",
+      "q4",
+      "q5",
+      "q7",
+      "q10"
+    ],
+    "allBeforeAfterAndFindingReferencesValid": true,
+    "maxPromptLength": 62,
+    "maxOptionLength": 22,
+    "enumeratedCompletePaths": 58320,
+    "resultPathCounts": {
+      "familiar_planned": 3876,
+      "mixed": 42816,
+      "familiar_spontaneous": 3876,
+      "novel_planned": 3876,
+      "novel_spontaneous": 3876
+    },
+    "emptyAnswersInsufficient": true,
+    "minimumThreePerDimensionChecked": true,
+    "interpretation": "枚举数量是答题组合的程序属性，不是概率、模拟用户比例或真人结果分布。"
+  }
+}

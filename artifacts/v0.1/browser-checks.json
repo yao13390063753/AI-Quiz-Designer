@@ -1,0 +1,23 @@
+{
+  "automatedSoftwareChecks": true,
+  "notHumanEvaluation": true,
+  "browser": "158.0.8127.38",
+  "reports": [
+    {
+      "case": "desktop-baseline-first",
+      "passed": true,
+      "exportValidated": true,
+      "networkRequests": 0
+    },
+    {
+      "case": "mobile-pipeline-first",
+      "passed": true,
+      "exportValidated": true,
+      "networkRequests": 0
+    },
+    {
+      "case": "storage-disabled-and-all-skipped",
+      "passed": true
+    }
+  ]
+}

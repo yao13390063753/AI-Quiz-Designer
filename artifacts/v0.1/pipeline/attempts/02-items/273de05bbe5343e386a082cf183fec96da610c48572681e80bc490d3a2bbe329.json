@@ -1,0 +1,117 @@
+{
+  "stage": "02-items",
+  "version": 1,
+  "quiz": {
+    "schemaVersion": "1.0",
+    "id": "pipeline-v1",
+    "title": "如果你接管一家午夜奇遇旅行社",
+    "subtitle": "十个小决定，看看你会把旅人带向怎样的夜晚。所有方案都安全、可负担；没有合适答案时可以跳过。",
+    "version": 1,
+    "items": [
+      {
+        "id":"q1","version":1,"type":"scenario","dimension":"novelty",
+        "prompt":"午夜地图柜打开了。三条路线都已确认安全，时间和费用相同。今晚你最想带队走哪条？",
+        "options":[
+          {"id":"a","text":"熟悉的灯笼巷，每个转角都有旧回忆","weights":{"novelty":-2}},
+          {"id":"b","text":"前半段走灯笼巷，后半段去没走过的街区","weights":{"novelty":0}},
+          {"id":"c","text":"全程没走过的街区，看看新的夜景","weights":{"novelty":2}}
+        ],
+        "rationale":"在等价安全和成本下，按选择中未经历路段的比例区分熟悉与新奇；不以带队能力评分。"
+      },
+      {
+        "id":"q2","version":1,"type":"scenario","dimension":"structure",
+        "prompt":"今晚三个站点已经选好，旅客对安排都没有特殊要求。无论哪种方式都能顺利完成，你会怎样填写发车告示？",
+        "options":[
+          {"id":"a","text":"出发前写好站点顺序和各站停留时间","weights":{"structure":2}},
+          {"id":"b","text":"先写站点顺序，停留时间到站再定","weights":{"structure":0}},
+          {"id":"c","text":"只列三个站点，顺序和停留时间边走边定","weights":{"structure":-2}}
+        ],
+        "rationale":"路线内容固定，区别仅为决定在出发前还是现场作出；混合方式是实际可执行的安排。"
+      },
+      {
+        "id":"q3","version":1,"type":"tradeoff","dimension":"novelty",
+        "prompt":"月光摆渡站只给你两张等值游览券，今晚用完不能加领。老运河和新开水道同样安全、各需半小时，任一条都可游两次。你怎样用券？",
+        "options":[
+          {"id":"a","text":"两张都用在很熟悉的老运河","weights":{"novelty":-2}},
+          {"id":"b","text":"老运河、新开水道各用一张","weights":{"novelty":0}},
+          {"id":"c","text":"两张都用在尚未去过的新开水道","weights":{"novelty":2}}
+        ],
+        "rationale":"两张券构成真实的总量限制；混合选择有实际含义。新水道的选择代表接受未经历体验。"
+      },
+      {
+        "id":"q4","version":1,"type":"tradeoff","dimension":"structure",
+        "prompt":"调度台给你两枚币，分别管今晚两次接驳。每枚只能选：现在锁定接驳时刻，或到站再选。两种方式同价且保证有车，币不能复制。你怎么分配？",
+        "options":[
+          {"id":"a","text":"两次都现在锁定时刻","weights":{"structure":2}},
+          {"id":"b","text":"第一次提前锁定，第二次到站再选","weights":{"structure":0}},
+          {"id":"c","text":"两次都到站再选时刻","weights":{"structure":-2}}
+        ],
+        "rationale":"每次接驳只能选择一种决策时点，车辆保障和费用固定；按提前安排的次数给分。"
+      },
+      {
+        "id":"q5","version":1,"type":"degree","dimension":"novelty",
+        "prompt":"你要从看过和没看过的夜景中，选十张卡片装饰车厢；画质和风格都合你心意。你希望其中有多少张是自己没见过的风景？",
+        "options":[
+          {"id":"a","text":"0 张，全部是熟悉的风景","weights":{"novelty":-2}},
+          {"id":"b","text":"2 张，多保留熟悉的风景","weights":{"novelty":-1}},
+          {"id":"c","text":"5 张，新旧各半","weights":{"novelty":0}},
+          {"id":"d","text":"8 张，以没见过的风景为主","weights":{"novelty":1}},
+          {"id":"e","text":"10 张，全部是没见过的风景","weights":{"novelty":2}}
+        ],
+        "rationale":"用具体数量表达新奇偏好的程度；计分是约定的有序等级，不声称心理距离等距。"
+      },
+      {
+        "id":"q6","version":1,"type":"degree","dimension":"structure",
+        "prompt":"五个停靠点你都熟悉，怎么排列都不影响路程或开放时间。发车前，你通常想把顺序确定到什么程度？",
+        "options":[
+          {"id":"a","text":"不先定，到每一站再选下一站","weights":{"structure":-2}},
+          {"id":"b","text":"只定第一站，后面现场选","weights":{"structure":-1}},
+          {"id":"c","text":"定好前两三站，剩下现场选","weights":{"structure":1}},
+          {"id":"d","text":"五站顺序全部定好","weights":{"structure":2}}
+        ],
+        "rationale":"保持地点及实际可行性相同，按出发前已确定的顺序范围评分；题目不评价是否善于安排行程。"
+      },
+      {
+        "id":"q7","version":1,"type":"scenario","dimension":"novelty",
+        "prompt":"夜航电台准备了三段同样长的节目，声音风格都合你心意。今晚你更想在车厢里播放哪一段？",
+        "options":[
+          {"id":"a","text":"已经听过很多次的那段，连停顿都熟悉","weights":{"novelty":-2}},
+          {"id":"b","text":"熟悉的主持人，讲一段从没听过的内容","weights":{"novelty":1}},
+          {"id":"c","text":"没听过的主持人，讲一段全新的内容","weights":{"novelty":2}}
+        ],
+        "rationale":"正向选项包含未经历内容；熟悉主持人的新内容兼有熟悉与新鲜线索，给予较小正权重。"
+      },
+      {
+        "id":"q8","version":1,"type":"scenario","dimension":"structure",
+        "prompt":"云台休息站有盖章、听钟、看星图三项你熟悉的活动。时间足够全部参加，怎么排都能完成。你会何时决定顺序？",
+        "options":[
+          {"id":"a","text":"出发去休息站前就排好三项顺序","weights":{"structure":2}},
+          {"id":"b","text":"先决定第一项，余下两项到场再排","weights":{"structure":0}},
+          {"id":"c","text":"到场后看当时心情，再决定先做什么","weights":{"structure":-2}}
+        ],
+        "rationale":"活动内容和总量不变，仅比较提前与现场决定；不把跳过活动误当成随性。"
+      },
+      {
+        "id":"q9","version":1,"type":"tradeoff","dimension":"novelty",
+        "prompt":"一夜故事剧场的两场演出同时开始，你只有一张票，也不能中途换场。两场时长、口碑和风格相当。你把票投给哪场？",
+        "options":[
+          {"id":"a","text":"重演我喜欢的老故事，回到熟悉的情节","weights":{"novelty":-2}},
+          {"id":"b","text":"一部我从未听过的新故事，第一次走进情节","weights":{"novelty":2}}
+        ],
+        "rationale":"同时开场和一张票形成实质取舍；同等可接受的演出条件下比较重访和初次体验。"
+      },
+      {
+        "id":"q10","version":1,"type":"tradeoff","dimension":"structure",
+        "prompt":"闭店前有二十分钟纪念仪式。自动主持器只能读取一张卡，执行和计时都由它负责；两张卡包含相同活动，你会放入哪张？",
+        "options":[
+          {"id":"a","text":"顺序卡：现在确定活动顺序和每段时长","weights":{"structure":2}},
+          {"id":"b","text":"即兴卡：每段开始时再选活动和时长","weights":{"structure":-2}}
+        ],
+        "rationale":"只有一个卡槽，无法兼用两种安排；自动主持排除记忆及执行能力差异，评分依据是决定时点。"
+      }
+    ]
+  },
+  "evidence": ["初稿依据已保存的 01-blueprint 独立撰写。", "已采用 brief 更新：取舍题可以只提供两个实质选项。"],
+  "risks": ["某些中间选项可能不能覆盖另一种混合安排。", "等价条件是虚构题设，不保证读者自然接受。", "评分方向可能较容易猜测。"],
+  "limitations": ["尚未经过下一阶段自我审计。", "尚未得到真人理解、趣味性或选项适配数据。"]
+}
